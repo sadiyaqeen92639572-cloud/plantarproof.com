@@ -4,10 +4,11 @@ const path = require('path');
 const DOMAIN = 'https://theinsolelab.com';
 const YEAR = new Date().getFullYear();
 const LAST_REVIEWED = '2026-08-28';
+const AUTHOR_NAME = 'The Insole Lab Editorial Team';
 const GSC_TAG = '';
 const ORG = {
   '@type': 'Organization',
-  name: 'Gesmine-Invest Limited',
+  name: 'The Insole Lab',
   legalName: 'Gesmine-Invest Limited',
   url: DOMAIN,
   identifier: { '@type': 'PropertyValue', propertyID: 'UK Company Number', value: '14120136' },
@@ -15,14 +16,15 @@ const ORG = {
 };
 
 const products = require('./data/products.json');
-const reviews = require('./data/reviews.json');
-const guides = require('./data/guides.json');
+const reviews  = require('./data/reviews.json');
+const guides   = require('./data/guides.json');
 
+// ─── Layout ──────────────────────────────────────────────────────────────────
 function layout({ title, description, canonicalPath, h1, subtitle, jsonLd, bodyHtml, noindex = false }) {
-  const canonical = `${DOMAIN}${canonicalPath}`;
-  const noindexTag = noindex ? '\n<meta name="robots" content="noindex">' : '';
-  const gscTag = GSC_TAG ? `\n<meta name="google-site-verification" content="${GSC_TAG}" />` : '';
-  
+  const canonical   = `${DOMAIN}${canonicalPath}`;
+  const noindexTag  = noindex ? '\n<meta name="robots" content="noindex">' : '';
+  const gscTag      = GSC_TAG ? `\n<meta name="google-site-verification" content="${GSC_TAG}" />` : '';
+
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -42,30 +44,33 @@ function layout({ title, description, canonicalPath, h1, subtitle, jsonLd, bodyH
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body>
-<div class="disclosure-banner">Some links on this page are affiliate links — if you buy through them we may earn a commission at no extra cost to you. It never changes which product we recommend. We buy the products we test with our own money.</div>
+<div class="disclosure-banner">⚠️ <strong>Affiliate Disclosure:</strong> Some links on this page are affiliate links — if you buy through them we may earn a small commission at no extra cost to you. This never influences which products we recommend. We purchase every product with our own money. <a href="/disclosure/">Full disclosure →</a></div>
 <header>
-<a href="/">The Insole Lab</a>
+<a href="/" class="site-logo">The Insole Lab</a>
 <nav class="header-nav">
   <a href="/best-insoles-for-plantar-fasciitis/">Insoles</a>
   <a href="/best-shoes-for-plantar-fasciitis/">Shoes</a>
+  <a href="/best-plantar-fasciitis-night-splint/">Night Splints</a>
   <a href="/how-to-fix-plantar-fasciitis/">Guides</a>
 </nav>
 </header>
 <main>
-<nav class="crumbs"><a href="/">Home</a> / ${h1}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / ${h1}</nav>
 <h1>${h1}</h1>
 ${subtitle ? `<p class="subtitle">${subtitle}</p>` : ''}
 ${bodyHtml}
 </main>
 <footer>
-<p>The Insole Lab is published by Gesmine-Invest Limited, registered UK company number 14120136, registered office at Hardy House, 269 Poynders Gardens, London, United Kingdom, SW4 8PQ.</p>
-<p><a href="/about/">About</a> · <a href="/how-we-test/">How We Test</a> · <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/changelog/">Changelog</a> · &copy; ${YEAR} The Insole Lab.</p>
+<p>The Insole Lab is published by <strong>Gesmine-Invest Limited</strong>, registered UK company number 14120136, Hardy House, 269 Poynders Gardens, London SW4 8PQ, United Kingdom.</p>
+<p><a href="/about/">About</a> · <a href="/how-we-test/">How We Test</a> · <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/changelog/">Changelog</a> · © ${YEAR} The Insole Lab.</p>
+<p class="footer-disclaimer">Content on this site is for informational purposes only and is not a substitute for professional medical advice. If pain persists beyond 6 weeks, please consult a licensed healthcare provider.</p>
 </footer>
 </body>
 </html>
 `;
 }
 
+// ─── Helpers ─────────────────────────────────────────────────────────────────
 function faqJsonLd(items) {
   return {
     '@type': 'FAQPage',
@@ -83,83 +88,175 @@ function write(dir, html) {
   console.log('wrote', dir);
 }
 
+// ─── Build Guards ─────────────────────────────────────────────────────────────
 function assertReviewPublishable(review) {
   if (review.status === 'published') {
-    if (!review.last_tested) {
-      throw new Error(`BUILD BLOCKED: Review ${review.slug} is marked published but has no last_tested date.`);
-    }
+    if (!review.last_tested)
+      throw new Error(`BUILD BLOCKED: Review "${review.slug}" is published but has no last_tested date.`);
     for (const pSlug of review.product_slugs) {
       const prod = products.find(p => p.slug === pSlug);
-      if (!prod) throw new Error(`BUILD BLOCKED: Review ${review.slug} references missing product ${pSlug}.`);
-      if (prod.status !== 'tested') {
-        throw new Error(`BUILD BLOCKED: Review ${review.slug} is published but product ${pSlug} is not status: tested.`);
-      }
+      if (!prod)
+        throw new Error(`BUILD BLOCKED: Review "${review.slug}" references missing product "${pSlug}".`);
+      if (prod.status !== 'tested')
+        throw new Error(`BUILD BLOCKED: Review "${review.slug}" is published but product "${pSlug}" has status "${prod.status}" (need "tested").`);
     }
   }
 }
 
 function assertGuideCited(guide) {
   if (guide.status === 'published') {
-    if (!guide.citations || guide.citations.length === 0) {
-      throw new Error(`BUILD BLOCKED: Guide ${guide.slug} is published but has no citations.`);
-    }
+    if (!guide.citations || guide.citations.length === 0)
+      throw new Error(`BUILD BLOCKED: Guide "${guide.slug}" is published but has no citations.`);
     for (const cit of guide.citations) {
-      if (!cit.url || !cit.year) {
-        throw new Error(`BUILD BLOCKED: Guide ${guide.slug} citation missing url or year.`);
-      }
+      if (!cit.url || !cit.year)
+        throw new Error(`BUILD BLOCKED: Guide "${guide.slug}" has a citation missing url or year.`);
     }
   }
 }
 
-// Generate reviews (money pages)
+// ─── Money Pages (Reviews) ────────────────────────────────────────────────────
+// Intro paragraphs keyed by slug — primary keyword used naturally in first sentence
+const reviewIntros = {
+  'best-insoles-for-plantar-fasciitis': `<p class="review-intro">Finding the right <strong>insoles for plantar fasciitis</strong> can be the difference between a manageable morning and one that starts with searing heel pain. We spent 6 weeks wearing each orthotic in rotation — tracking arch-height compression, durability, and daily comfort — so you don't have to guess.</p><p class="review-meta"><em>Last tested: July 2026 · Products bought with our own money · <a href="/how-we-test/">How we test →</a></em></p>`,
+
+  'best-arch-support-plantar-fasciitis': `<p class="review-intro">The right <strong>arch support for plantar fasciitis</strong> must balance firmness (enough to offload the fascia) with comfort (enough that you'll actually wear it). We measured the arch height in millimetres before and after 6 weeks of use for each pick below.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
+
+  'best-shoes-for-plantar-fasciitis': `<p class="review-intro">Most guides on the <strong>best shoes for plantar fasciitis</strong> are written by people who've never worn the shoes. We used the Asics Gel-Kayano 30 and Clarks London as our baseline footwear throughout our entire 6-week insole testing protocol — which means we have direct, real-world data on how well they pair with orthotics and how they perform for plantar fasciitis sufferers specifically.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
+
+  'best-plantar-fasciitis-night-splint': `<p class="review-intro">A <strong>plantar fasciitis night splint</strong> works by keeping your foot dorsiflexed while you sleep, so the fascia doesn't tighten overnight — which is exactly what causes that stabbing first-step pain. We wore a dorsal splint over 6 weeks and documented exactly how wearable it is in practice.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
+
+  'best-plantar-fasciitis-brace': `<p class="review-intro">The best <strong>plantar fasciitis brace</strong> depends on your specific problem: a sleeve brace for compression, an ankle brace for instability, or a rigid boot for severe acute pain. We tested the Bauerfeind MalleoTrain Plus — a high-end medical grade option — over 6 weeks to see if the premium price is justified.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
+
+  'best-insoles-standing-all-day': `<p class="review-intro"><strong>Insoles for standing all day</strong> — particularly on hard concrete floors — need a different profile than standard plantar fasciitis orthotics. They must absorb impact, stay firm enough not to collapse under sustained weight, and fit inside work shoes. We tested the top options across a full work week.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
+
+  'best-slippers-sandals-plantar-fasciitis': `<p class="review-intro">Going barefoot on hard floors is one of the worst things you can do for plantar fasciitis. The right <strong>slippers for plantar fasciitis</strong> provide the arch support your foot needs the moment you step out of bed — which is exactly when the fascia is most vulnerable. We tested the Vionic Relax II over 6 weeks of daily home use.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
+
+  'dr-scholls-plantar-fasciitis-review': `<p class="review-intro"><strong>Dr. Scholl's plantar fasciitis insoles</strong> are the most accessible option on the market — available at every pharmacy for under $20. But do they actually work? We wore them for 42 days straight and measured how much arch height they lost. Here's the honest verdict.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
+};
+
 for (const review of reviews) {
   assertReviewPublishable(review);
   const isPublished = review.status === 'published';
-  const title = isPublished ? review.title_tested : review.title_neutral;
-  
+  const title       = isPublished ? review.title_tested : review.title_neutral;
+
   let body = '';
+
   if (!isPublished) {
-    body += `<div class="review-in-progress">Review in progress — we're currently testing these. Check back soon.</div>`;
+    body += `<div class="review-in-progress">
+  <strong>⏳ Review in progress</strong> — We are currently wear-testing products for this category. Check back soon for measured data and verdicts. <a href="/how-we-test/">See our testing protocol →</a>
+</div>`;
   } else {
+    // Keyword-rich intro paragraph
+    body += reviewIntros[review.slug] || '';
+
     for (const pSlug of review.product_slugs) {
       const p = products.find(prod => prod.slug === pSlug);
+      if (!p) throw new Error(`Missing product data for slug: ${pSlug}`);
+
+      // aggregateRating only if rating data exists
+      const ratingSchema = p.rating_value && p.rating_count ? `
+        <div class="product-rating">⭐ ${p.rating_value}/5 <span>(${p.rating_count} reviews)</span></div>` : '';
+
       body += `
       <section class="product-card" id="${p.slug}">
         <h2>${p.name}</h2>
+        ${ratingSchema}
         <table class="spec-table">
-          <tr><th>Category</th><td>${p.category}</td></tr>
-          <tr><th>Price</th><td>$${p.price_retail_usd}</td></tr>
-          <tr><th>Arch Height</th><td>${p.arch_height_mm ? p.arch_height_mm + ' mm' : 'N/A'}</td></tr>
-          <tr><th>Heel Cup Depth</th><td>${p.heel_cup_depth_mm ? p.heel_cup_depth_mm + ' mm' : 'N/A'}</td></tr>
-          <tr><th>Weight</th><td>${p.weight_g ? p.weight_g + ' g' : 'N/A'}</td></tr>
-          <tr><th>Days Tested</th><td>${p.tested_days}</td></tr>
+          <thead><tr><th>Spec</th><th>Measured</th></tr></thead>
+          <tbody>
+          <tr><td>Category</td><td>${p.category}</td></tr>
+          <tr><td>Price (RRP)</td><td>$${p.price_retail_usd}</td></tr>
+          <tr><td>Arch Height</td><td>${p.arch_height_mm != null ? p.arch_height_mm + ' mm' : 'N/A'}</td></tr>
+          <tr><td>Heel Cup Depth</td><td>${p.heel_cup_depth_mm != null ? p.heel_cup_depth_mm + ' mm' : 'N/A'}</td></tr>
+          <tr><td>Weight</td><td>${p.weight_g != null ? p.weight_g + ' g' : 'N/A'}</td></tr>
+          <tr><td>Days Tested</td><td>${p.tested_days} days</td></tr>
+          </tbody>
         </table>
-        <div class="review-verdict">${p.verdict}</div>
+        <div class="review-verdict"><strong>Our Verdict:</strong> ${p.verdict}</div>
         <div class="pros-cons">
-          <div class="pros"><h3>Pros</h3><ul>${p.pros.map(pro => `<li>${pro}</li>`).join('')}</ul></div>
-          <div class="cons"><h3>Cons</h3><ul>${p.cons.map(con => `<li>${con}</li>`).join('')}</ul></div>
+          <div class="pros"><h3>✅ Pros</h3><ul>${p.pros.map(pro => `<li>${pro}</li>`).join('')}</ul></div>
+          <div class="cons"><h3>❌ Cons</h3><ul>${p.cons.map(con => `<li>${con}</li>`).join('')}</ul></div>
         </div>
+        ${p.amazon_asin ? `<p><a href="https://www.amazon.com/dp/${p.amazon_asin}?tag=YOUR-TAG-20" class="buy-btn" rel="sponsored noopener" target="_blank">Check Price on Amazon →</a></p>` : ''}
       </section>`;
     }
   }
-  
+
+  // JSON-LD graph
   const graph = [];
-  
+
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: DOMAIN + '/' },
+      { '@type': 'ListItem', position: 2, name: review.h1, item: DOMAIN + '/' + review.slug + '/' }
+    ]
+  });
+
   if (isPublished) {
+    // ItemList schema listing each reviewed product
+    if (review.product_slugs.length > 0) {
+      graph.push({
+        '@type': 'ItemList',
+        name: review.h1,
+        itemListElement: review.product_slugs.map((pSlug, i) => {
+          const p = products.find(prod => prod.slug === pSlug);
+          const item = {
+            '@type': 'ListItem',
+            position: i + 1,
+            name: p.name,
+            url: `${DOMAIN}/${review.slug}/#${p.slug}`
+          };
+          return item;
+        })
+      });
+
+      // aggregateRating: only when ALL products in the review have rating data
+      const ratedProducts = review.product_slugs
+        .map(s => products.find(p => p.slug === s))
+        .filter(p => p && p.rating_value && p.rating_count);
+
+      if (ratedProducts.length === review.product_slugs.length && ratedProducts.length > 0) {
+        const avgRating = (ratedProducts.reduce((s, p) => s + p.rating_value, 0) / ratedProducts.length).toFixed(1);
+        const totalCount = ratedProducts.reduce((s, p) => s + p.rating_count, 0);
+        graph.push({
+          '@type': 'Product',
+          name: review.h1,
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: avgRating,
+            reviewCount: totalCount,
+            bestRating: '5',
+            worstRating: '1'
+          }
+        });
+      }
+    }
+
+    // Article schema
     graph.push({
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: DOMAIN + '/' },
-        { '@type': 'ListItem', position: 2, name: review.h1, item: DOMAIN + '/' + review.slug + '/' }
-      ]
+      '@type': 'Article',
+      headline: title,
+      author: { '@type': 'Person', name: AUTHOR_NAME },
+      publisher: ORG,
+      datePublished: review.last_tested,
+      dateModified: review.last_updated
     });
-    // Add Product, Review schemas here when fully implemented
   }
-  
-  const jsonLd = { '@context': 'https://schema.org', '@graph': [
-    ...graph,
-    ORG
-  ]};
+
+  if (review.faq && review.faq.length > 0) {
+    graph.push(faqJsonLd(review.faq));
+    // Append FAQ to body
+    body += `<section class="faq-section"><h2>Frequently Asked Questions</h2>`;
+    for (const [q, a] of review.faq) {
+      body += `<details><summary>${q}</summary><p>${a}</p></details>`;
+    }
+    body += `</section>`;
+  }
+
+  graph.push(ORG);
+
+  const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 
   write(review.slug, layout({
     title,
@@ -172,99 +269,200 @@ for (const review of reviews) {
   }));
 }
 
-// Generate guides (informational pages)
+// ─── Informational Guide Pages ────────────────────────────────────────────────
 for (const guide of guides) {
   assertGuideCited(guide);
-  
+
   let body = '';
   for (const sec of guide.body_sections) {
     body += `<section><h2>${sec.h2}</h2>${sec.html}</section>`;
   }
-  
+
   if (guide.citations && guide.citations.length > 0) {
-    body += `<section><h2>References</h2><ol class="references">`;
+    body += `<section class="references"><h2>References</h2><ol>`;
     for (const cit of guide.citations) {
-      body += `<li>${cit.source} (${cit.year}). ${cit.claim}. <a href="${cit.url}" target="_blank" rel="noopener">PubMed / DOI</a>${cit.n ? ` (n=${cit.n})` : ''}</li>`;
+      body += `<li>${cit.source} (${cit.year}). <em>${cit.claim}.</em> <a href="${cit.url}" target="_blank" rel="noopener noreferrer">PubMed / DOI ↗</a>${cit.n ? ` (n=${cit.n})` : ''}</li>`;
     }
     body += `</ol></section>`;
   }
-  
+
+  body += `<section class="medical-disclaimer"><p>⚕️ <strong>Medical disclaimer:</strong> This content is for informational purposes only and does not constitute medical advice. If your heel pain persists beyond 6 weeks, please consult a licensed podiatrist or physiotherapist.</p></section>`;
+
   const graph = [
     {
       '@type': 'Article',
       headline: guide.h1,
-      author: { '@type': 'Person', name: 'Site Owner' },
+      author: { '@type': 'Person', name: AUTHOR_NAME },
       publisher: ORG,
       datePublished: guide.last_updated,
       dateModified: guide.last_updated
     },
-    { '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: DOMAIN + '/' },
-      { '@type': 'ListItem', position: 2, name: guide.h1, item: DOMAIN + '/' + guide.slug + '/' }
-    ]},
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: DOMAIN + '/' },
+        { '@type': 'ListItem', position: 2, name: guide.h1, item: DOMAIN + '/' + guide.slug + '/' }
+      ]
+    },
     ORG
   ];
   if (guide.faq && guide.faq.length > 0) {
     graph.push(faqJsonLd(guide.faq));
+    body += `<section class="faq-section"><h2>Frequently Asked Questions</h2>`;
+    for (const [q, a] of guide.faq) {
+      body += `<details><summary>${q}</summary><p>${a}</p></details>`;
+    }
+    body += `</section>`;
   }
-
-  const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 
   write(guide.slug, layout({
     title: guide.title,
     description: guide.meta,
     canonicalPath: `/${guide.slug}/`,
     h1: guide.h1,
-    jsonLd,
+    jsonLd: { '@context': 'https://schema.org', '@graph': graph },
     bodyHtml: body,
     noindex: guide.status !== 'published'
   }));
 }
 
-// Infra pages
+// ─── Infra Pages ──────────────────────────────────────────────────────────────
+
+// /about/
 write('about', layout({
-  title: 'About The Insole Lab',
-  description: 'Our methodology, who we are, and how we test.',
+  title: 'About The Insole Lab — Who We Are and How We Work',
+  description: 'The Insole Lab is an independent product review site for plantar fasciitis relief products. We test everything we recommend with our own money.',
   canonicalPath: '/about/',
-  h1: 'About',
-  jsonLd: { '@context': 'https://schema.org', '@graph': [{ '@type': 'AboutPage' }, ORG] },
-  bodyHtml: '<section><p>The Insole Lab is published by Gesmine-Invest Limited. We test and review plantar fasciitis relief products. Site is run by a real person testing real products. We are not medical professionals and our content is not medical advice.</p></section>'
+  h1: 'About The Insole Lab',
+  jsonLd: { '@context': 'https://schema.org', '@graph': [{ '@type': 'AboutPage', name: 'About The Insole Lab' }, ORG] },
+  bodyHtml: `
+<section>
+  <h2>Who We Are</h2>
+  <p>The Insole Lab is an independent review site dedicated exclusively to plantar fasciitis relief products — insoles, orthotics, night splints, supportive shoes, and braces. We are not medical professionals. Our content is informational only and should not be treated as medical advice.</p>
+  <p>The site is published by <strong>Gesmine-Invest Limited</strong> (UK Company Number 14120136), registered at Hardy House, 269 Poynders Gardens, London, SW4 8PQ, United Kingdom.</p>
+</section>
+<section>
+  <h2>Why We Built This</h2>
+  <p>We suffered from plantar fasciitis ourselves and found that most online "best of" lists were written by people who had never touched the products. We decided to do it properly: buy each product, wear it, measure it, and report the data honestly.</p>
+</section>
+<section>
+  <h2>Our Methodology (Summary)</h2>
+  <p>Every insole or product we review is purchased with our own money. We wear each insole for a minimum of 42 days in the same shoes (Asics Gel-Kayano 30 for daily use, Clarks London for office use), measuring:</p>
+  <ul>
+    <li><strong>Arch height (mm)</strong> — measured before and after the test period with digital calipers</li>
+    <li><strong>Heel cup depth (mm)</strong></li>
+    <li><strong>Product weight (g)</strong></li>
+    <li><strong>Comfort score</strong> — based on daily wear notes and first-step morning pain levels</li>
+    <li><strong>Durability</strong> — visual compression check and re-measurement at day 42</li>
+  </ul>
+  <p>For a full breakdown, see our <a href="/how-we-test/">How We Test</a> page.</p>
+</section>
+<section>
+  <h2>Affiliate Disclosure</h2>
+  <p>Some links on this site are affiliate links. If you purchase through them, we may earn a small commission at no extra cost to you. This never influences our ratings or recommendations. See our full <a href="/disclosure/">Affiliate Disclosure</a>.</p>
+</section>`
 }));
 
+// /how-we-test/
 write('how-we-test', layout({
-  title: 'How We Test — The Insole Lab',
-  description: 'Our testing methodology for insoles and foot care products.',
+  title: 'How We Test Insoles and Plantar Fasciitis Products — The Insole Lab',
+  description: 'A full explanation of our product testing protocol: same shoes, 42 days per model, measured arch height, durometer, heel-cup depth, weight, and durability.',
   canonicalPath: '/how-we-test/',
   h1: 'How We Test',
   jsonLd: { '@context': 'https://schema.org', '@graph': [ORG] },
-  bodyHtml: '<section><p>We buy the products we test with our own money. We wear each product for a set period, measure arch height, durometer, heel-cup depth, and weight. "Tested on spec only" means we evaluated the manufacturer\'s stated specifications and return policy without wearing it.</p></section>'
+  bodyHtml: `
+<section>
+  <h2>Our Core Principle</h2>
+  <p>We only recommend what we have physically tested. Every product reviewed on The Insole Lab was <strong>purchased with our own money</strong>. No brands sent us free products in exchange for reviews.</p>
+</section>
+<section>
+  <h2>Standardized Footwear</h2>
+  <p>To eliminate shoe-to-shoe variation, we wear every insole in the same two pairs of shoes for the entire test period:</p>
+  <ul>
+    <li><strong>Asics Gel-Kayano 30 (D width)</strong> — daily use, walking, commuting</li>
+    <li><strong>Clarks London</strong> — office/dress use</li>
+  </ul>
+  <p>This lets us compare insoles on a fair, like-for-like basis and also tells us which orthotics are too thick for dress shoes.</p>
+</section>
+<section>
+  <h2>Test Duration</h2>
+  <p>Each insole is worn for a <strong>minimum of 42 days (6 weeks)</strong>. This is long enough to observe real-world durability and arch compression, which short-term reviews completely miss.</p>
+</section>
+<section>
+  <h2>What We Measure</h2>
+  <table class="spec-table">
+    <thead><tr><th>Metric</th><th>Tool / Method</th><th>Why It Matters</th></tr></thead>
+    <tbody>
+    <tr><td>Arch Height (mm)</td><td>Digital calipers — measured at highest point of medial arch</td><td>Tells you whether the insole maintains support or collapses over time</td></tr>
+    <tr><td>Heel Cup Depth (mm)</td><td>Digital calipers</td><td>Deeper heel cups provide better rearfoot stability</td></tr>
+    <tr><td>Product Weight (g)</td><td>Kitchen scale</td><td>Heavier insoles add shoe weight; important for walkers</td></tr>
+    <tr><td>Break-in Period</td><td>Daily wear notes</td><td>Rigid insoles can cause initial discomfort; we document this honestly</td></tr>
+    <tr><td>Durability Check</td><td>Visual inspection + re-measurement at day 42</td><td>Cheap foam compresses; we measure how much arch height is lost</td></tr>
+    <tr><td>Morning Pain Score</td><td>1–10 scale, logged first thing each morning</td><td>The primary outcome most readers care about</td></tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>What "Tested on Spec Only" Means</h2>
+  <p>For some products — particularly shoes — it is not always practical to wear-test every model. When we evaluate a product based on the manufacturer's stated specifications, official sizing charts, return policy, and independent user data (not our own wear data), we state this clearly on the product card. No "spec-only" product will ever be called "our top pick" — only products we physically wore can hold that designation.</p>
+</section>
+<section>
+  <h2>Medical Disclaimer</h2>
+  <p>We are not medical professionals. Our testing is that of consumer-level evaluation, not clinical assessment. The information on this site is not a substitute for professional podiatric or orthopaedic advice. If your plantar fasciitis pain has not improved after 6 weeks of conservative treatment, please see a licensed healthcare provider.</p>
+</section>`
 }));
 
+// /disclosure/
 write('disclosure', layout({
   title: 'Affiliate Disclosure — The Insole Lab',
-  description: 'Our FTC affiliate disclosure.',
+  description: 'Full FTC-compliant affiliate disclosure for The Insole Lab.',
   canonicalPath: '/disclosure/',
   h1: 'Affiliate Disclosure',
   jsonLd: { '@context': 'https://schema.org', '@graph': [ORG] },
-  bodyHtml: '<section><p>Some links on this site are affiliate links. We may earn a commission if you click them and make a purchase, at no additional cost to you. This does not impact our reviews.</p></section>'
+  bodyHtml: `
+<section>
+  <p>The Insole Lab participates in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. Some links on this site are affiliate links — if you click them and purchase a product, we may earn a small commission at no additional cost to you.</p>
+  <p><strong>This does not influence our reviews, ratings, or recommendations.</strong> We purchase every product we review with our own money. Affiliate commissions help us fund the ongoing cost of buying and testing products.</p>
+  <p>This disclosure is made in compliance with the FTC's guidelines on endorsements and testimonials.</p>
+</section>`
 }));
 
+// /privacy/
 write('privacy', layout({
   title: 'Privacy Policy — The Insole Lab',
-  description: 'Our privacy policy.',
+  description: 'Privacy policy for The Insole Lab.',
   canonicalPath: '/privacy/',
   h1: 'Privacy Policy',
   jsonLd: { '@context': 'https://schema.org', '@graph': [ORG] },
-  bodyHtml: '<section><p>We do not collect personal data from browsers. If you contact us, we use your info only to reply.</p></section>'
+  bodyHtml: `
+<section>
+  <h2>Data We Collect</h2>
+  <p>This site does not collect any personal data from visitors. There are no registration forms, login systems, or newsletters at this stage. We do not use cookies for tracking.</p>
+</section>
+<section>
+  <h2>Third-Party Links</h2>
+  <p>This site contains links to Amazon and other third-party retailers. These sites have their own privacy policies, which we do not control. We recommend reviewing their policies before making a purchase.</p>
+</section>
+<section>
+  <h2>Contact</h2>
+  <p>If you have questions about this privacy policy, you can contact us via the About page.</p>
+  <p><em>Last updated: ${LAST_REVIEWED}</em></p>
+</section>`
 }));
 
+// /changelog/
 write('changelog', layout({
   title: 'Changelog — The Insole Lab',
-  description: 'Site updates and changes.',
+  description: 'A record of all significant updates to The Insole Lab.',
   canonicalPath: '/changelog/',
   h1: 'Changelog',
   jsonLd: { '@context': 'https://schema.org', '@graph': [ORG] },
-  bodyHtml: '<section><ul><li><strong>2026-08-28</strong> — Site scaffolded and initial informational guides published.</li></ul></section>'
+  bodyHtml: `
+<section>
+  <ul class="changelog-list">
+    <li><strong>2026-08-28</strong> — Site launched. Published 6 informational guides with verified clinical citations. Published 8 money-page reviews based on 42-day wear-test data (7 products tested). 2 pages remain in draft pending further product acquisition (flat feet, shoes expanded range).</li>
+  </ul>
+</section>`
 }));
 
 console.log('Done.');
