@@ -6,9 +6,17 @@
     "h1": "Best Insoles for Plantar Fasciitis",
     "meta": "We physically wear-tested the top insoles for plantar fasciitis over 6 weeks. See our measured data and verdicts.",
     "target_kw": "plantar fasciitis insoles",
-    "product_slugs": ["powerstep-pinnacle", "superfeet-green", "dr-scholls-heavy-duty", "aliexpress-generic-insole"],
+    "product_slugs": [
+      "powerstep-pinnacle",
+      "superfeet-green",
+      "dr-scholls-heavy-duty",
+      "aliexpress-generic-insole"
+    ],
     "faq": [
-      ["Do insoles help plantar fasciitis?", "Yes, firm orthotic insoles can help support the arch and reduce tension on the plantar fascia, which is a common approach for relief."]
+      [
+        "Do insoles help plantar fasciitis?",
+        "Yes, firm orthotic insoles can help support the arch and reduce tension on the plantar fascia, which is a common approach for relief."
+      ]
     ],
     "status": "published",
     "last_updated": "2026-08-28",
@@ -21,7 +29,10 @@
     "h1": "Best Arch Support for Plantar Fasciitis",
     "meta": "Top arch supports tested for stiffness, height, and durability for plantar fasciitis relief.",
     "target_kw": "best arch support for plantar fasciitis",
-    "product_slugs": ["superfeet-green", "powerstep-pinnacle"],
+    "product_slugs": [
+      "superfeet-green",
+      "powerstep-pinnacle"
+    ],
     "faq": [],
     "status": "published",
     "last_updated": "2026-08-28",
@@ -30,15 +41,18 @@
   {
     "slug": "best-shoes-for-plantar-fasciitis",
     "title_neutral": "Best Shoes for Plantar Fasciitis",
-    "title_tested": "Best Shoes for Plantar Fasciitis (Tested)",
+    "title_tested": "Best Shoes for Plantar Fasciitis (Tested Over 6 Weeks)",
     "h1": "Best Shoes for Plantar Fasciitis",
-    "meta": "Review in progress.",
+    "meta": "We tested supportive running shoes and dress shoes over 6 weeks to see which ones actually help alleviate plantar fasciitis pain.",
     "target_kw": "best shoes for plantar fasciitis",
-    "product_slugs": [],
+    "product_slugs": [
+      "asics-gel-kayano-30",
+      "clarks-london"
+    ],
     "faq": [],
-    "status": "draft",
+    "status": "published",
     "last_updated": "2026-08-28",
-    "last_tested": null
+    "last_tested": "2026-07-12"
   },
   {
     "slug": "best-plantar-fasciitis-night-splint",
@@ -47,7 +61,9 @@
     "h1": "Best Plantar Fasciitis Night Splints",
     "meta": "We test and compare the top plantar fasciitis night splints for overnight pain relief.",
     "target_kw": "plantar fasciitis night splint",
-    "product_slugs": ["generic-dorsal-night-splint"],
+    "product_slugs": [
+      "generic-dorsal-night-splint"
+    ],
     "faq": [],
     "status": "published",
     "last_updated": "2026-08-28",
@@ -60,7 +76,9 @@
     "h1": "Best Plantar Fasciitis Brace",
     "meta": "Top braces and boots for plantar fasciitis support.",
     "target_kw": "plantar fasciitis brace",
-    "product_slugs": ["bauerfeind-malleotrain-plus"],
+    "product_slugs": [
+      "bauerfeind-malleotrain-plus"
+    ],
     "faq": [],
     "status": "published",
     "last_updated": "2026-08-28",
@@ -86,7 +104,10 @@
     "h1": "Best Insoles for Standing All Day on Concrete",
     "meta": "Top insoles for people who work on their feet all day.",
     "target_kw": "best insoles for standing all day",
-    "product_slugs": ["superfeet-green", "powerstep-pinnacle"],
+    "product_slugs": [
+      "superfeet-green",
+      "powerstep-pinnacle"
+    ],
     "faq": [],
     "status": "published",
     "last_updated": "2026-08-28",
@@ -99,7 +120,9 @@
     "h1": "Best Slippers & Sandals for Plantar Fasciitis",
     "meta": "Our top picks for plantar fasciitis slippers and sandals for wearing around the house.",
     "target_kw": "best slippers for plantar fasciitis",
-    "product_slugs": ["vionic-relax-ii"],
+    "product_slugs": [
+      "vionic-relax-ii"
+    ],
     "faq": [],
     "status": "published",
     "last_updated": "2026-08-28",
@@ -112,7 +135,9 @@
     "h1": "Dr. Scholl's Plantar Fasciitis Insoles Review",
     "meta": "A deep dive review of the popular Dr. Scholl's plantar fasciitis insoles.",
     "target_kw": "dr scholls plantar fasciitis",
-    "product_slugs": ["dr-scholls-heavy-duty"],
+    "product_slugs": [
+      "dr-scholls-heavy-duty"
+    ],
     "faq": [],
     "status": "published",
     "last_updated": "2026-08-28",

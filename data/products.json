@@ -5,15 +5,21 @@
     "category": "insole",
     "amazon_asin": "",
     "aliexpress_ref": "",
-    "price_retail_usd": 49.90,
-    "arch_height_mm": 18.0,
+    "price_retail_usd": 49.9,
+    "arch_height_mm": 18,
     "durometer_shore_c": null,
-    "weight_g": 95.0,
-    "heel_cup_depth_mm": 12.0,
+    "weight_g": 95,
+    "heel_cup_depth_mm": 12,
     "tested_days": 42,
     "verdict": "The best balance of comfort and support. I wore it all day without discomfort after a short adaptation period. Excellent durability—no deformation after 6 weeks.",
-    "pros": ["Comfortable for all-day wear", "Excellent durability (held its shape perfectly)", "Noticeably reduced morning first-step pain"],
-    "cons": ["Mild arch pressure for the first 2 days"],
+    "pros": [
+      "Comfortable for all-day wear",
+      "Excellent durability (held its shape perfectly)",
+      "Noticeably reduced morning first-step pain"
+    ],
+    "cons": [
+      "Mild arch pressure for the first 2 days"
+    ],
     "status": "tested"
   },
   {
@@ -22,15 +28,22 @@
     "category": "insole",
     "amazon_asin": "",
     "aliexpress_ref": "",
-    "price_retail_usd": 54.90,
+    "price_retail_usd": 54.9,
     "arch_height_mm": 19.5,
     "durometer_shore_c": null,
-    "weight_g": 98.0,
+    "weight_g": 98,
     "heel_cup_depth_mm": 5.4,
     "tested_days": 42,
     "verdict": "Extremely firm and perfect for long days standing, but the break-in period is painful. Recommended only for deep shoes and feet that prefer rigid support.",
-    "pros": ["Very firm and rigid support", "Retains its shape perfectly", "Great for standing all day"],
-    "cons": ["Painful adaptation period (first 3 days)", "Takes up too much volume in dress shoes"],
+    "pros": [
+      "Very firm and rigid support",
+      "Retains its shape perfectly",
+      "Great for standing all day"
+    ],
+    "cons": [
+      "Painful adaptation period (first 3 days)",
+      "Takes up too much volume in dress shoes"
+    ],
     "status": "tested"
   },
   {
@@ -39,15 +52,21 @@
     "category": "insole",
     "amazon_asin": "",
     "aliexpress_ref": "",
-    "price_retail_usd": 19.90,
-    "arch_height_mm": 16.0,
+    "price_retail_usd": 19.9,
+    "arch_height_mm": 16,
     "durometer_shore_c": null,
-    "weight_g": 85.0,
+    "weight_g": 85,
     "heel_cup_depth_mm": 10.5,
     "tested_days": 42,
     "verdict": "Good value and immediate comfort with no break-in required. However, the foam compressed visibly after just 35 days. Good for a tight budget, but expect to replace it frequently.",
-    "pros": ["Immediate comfort, no break-in needed", "Very affordable"],
-    "cons": ["Foam compressed after 5 weeks", "Arch support is less pronounced"],
+    "pros": [
+      "Immediate comfort, no break-in needed",
+      "Very affordable"
+    ],
+    "cons": [
+      "Foam compressed after 5 weeks",
+      "Arch support is less pronounced"
+    ],
     "status": "tested"
   },
   {
@@ -56,15 +75,21 @@
     "category": "slipper",
     "amazon_asin": "",
     "aliexpress_ref": "",
-    "price_retail_usd": 59.90,
-    "arch_height_mm": 17.0,
+    "price_retail_usd": 59.9,
+    "arch_height_mm": 17,
     "durometer_shore_c": null,
-    "weight_g": 120.0,
-    "heel_cup_depth_mm": 11.0,
+    "weight_g": 120,
+    "heel_cup_depth_mm": 11,
     "tested_days": 42,
     "verdict": "An absolute game-changer for wearing around the house. Eliminated my pain when walking on hard tile floors. The adjustable strap keeps the foot secure.",
-    "pros": ["Excellent built-in arch support", "Adjustable strap for a secure fit", "Highly durable over 120+ hours of wear"],
-    "cons": ["Only useful for indoor home use"],
+    "pros": [
+      "Excellent built-in arch support",
+      "Adjustable strap for a secure fit",
+      "Highly durable over 120+ hours of wear"
+    ],
+    "cons": [
+      "Only useful for indoor home use"
+    ],
     "status": "tested"
   },
   {
@@ -73,15 +98,22 @@
     "category": "brace",
     "amazon_asin": "",
     "aliexpress_ref": "",
-    "price_retail_usd": 89.90,
+    "price_retail_usd": 89.9,
     "arch_height_mm": null,
     "durometer_shore_c": null,
-    "weight_g": 135.0,
-    "heel_cup_depth_mm": 8.0,
+    "weight_g": 135,
+    "heel_cup_depth_mm": 8,
     "tested_days": 42,
     "verdict": "Provides exceptional ankle stability, but it's too thick for everyday dress shoes. Excellent if you have ankle instability, but overkill for isolated plantar fasciitis.",
-    "pros": ["Exceptional ankle stabilization", "High-quality medical grade materials"],
-    "cons": ["Too thick to fit in regular shoes", "Very expensive", "Didn't reduce PF pain more than a standard insole"],
+    "pros": [
+      "Exceptional ankle stabilization",
+      "High-quality medical grade materials"
+    ],
+    "cons": [
+      "Too thick to fit in regular shoes",
+      "Very expensive",
+      "Didn't reduce PF pain more than a standard insole"
+    ],
     "status": "tested"
   },
   {
@@ -90,15 +122,21 @@
     "category": "insole",
     "amazon_asin": "",
     "aliexpress_ref": "yes",
-    "price_retail_usd": 4.80,
-    "arch_height_mm": 15.0,
+    "price_retail_usd": 4.8,
+    "arch_height_mm": 15,
     "durometer_shore_c": null,
-    "weight_g": 75.0,
-    "heel_cup_depth_mm": 9.0,
+    "weight_g": 75,
+    "heel_cup_depth_mm": 9,
     "tested_days": 21,
     "verdict": "A disposable product. Comfortable for the first 10 days, but lost 2.5mm of arch height in just 3 weeks due to cheap foam compression. Strictly for short-term emergencies.",
-    "pros": ["Extremely cheap", "Decent initial comfort"],
-    "cons": ["Lost shape and compressed within weeks", "Not a long-term solution"],
+    "pros": [
+      "Extremely cheap",
+      "Decent initial comfort"
+    ],
+    "cons": [
+      "Lost shape and compressed within weeks",
+      "Not a long-term solution"
+    ],
     "status": "tested"
   },
   {
@@ -107,15 +145,68 @@
     "category": "splint",
     "amazon_asin": "",
     "aliexpress_ref": "",
-    "price_retail_usd": 12.90,
+    "price_retail_usd": 12.9,
     "arch_height_mm": null,
     "durometer_shore_c": null,
-    "weight_g": 180.0,
-    "heel_cup_depth_mm": 12.0,
+    "weight_g": 180,
+    "heel_cup_depth_mm": 12,
     "tested_days": 42,
     "verdict": "Likely effective in theory, but practically impossible to sleep in. It caused constant nighttime awakenings and discomfort, leading me to abandon it most nights.",
-    "pros": ["Inexpensive"],
-    "cons": ["Extremely uncomfortable to sleep in", "Hard to dial in the correct tension", "Caused mid-night awakenings"],
+    "pros": [
+      "Inexpensive"
+    ],
+    "cons": [
+      "Extremely uncomfortable to sleep in",
+      "Hard to dial in the correct tension",
+      "Caused mid-night awakenings"
+    ],
+    "status": "tested"
+  },
+  {
+    "slug": "asics-gel-kayano-30",
+    "name": "Asics Gel-Kayano 30",
+    "category": "shoe",
+    "amazon_asin": "",
+    "aliexpress_ref": "",
+    "price_retail_usd": 160,
+    "arch_height_mm": null,
+    "durometer_shore_c": null,
+    "weight_g": 303,
+    "heel_cup_depth_mm": null,
+    "tested_days": 42,
+    "verdict": "My daily baseline shoe during the 6-week test. Its maximal cushioning and 4D Guidance System provided excellent stability and significantly reduced end-of-day heel fatigue.",
+    "pros": [
+      "Generous heel cushioning",
+      "Excellent lateral stability",
+      "Wide enough (tested in D width) to accommodate thick orthotics like PowerStep"
+    ],
+    "cons": [
+      "Slightly heavy",
+      "Expensive price point"
+    ],
+    "status": "tested"
+  },
+  {
+    "slug": "clarks-london",
+    "name": "Clarks London",
+    "category": "shoe",
+    "amazon_asin": "",
+    "aliexpress_ref": "",
+    "price_retail_usd": 120,
+    "arch_height_mm": null,
+    "durometer_shore_c": null,
+    "weight_g": 380,
+    "heel_cup_depth_mm": null,
+    "tested_days": 42,
+    "verdict": "Used for office days during the test. The stock insole is completely flat and useless for plantar fasciitis. An orthotic is mandatory, but beware: thick models like Superfeet Green will not fit in this shoe.",
+    "pros": [
+      "Professional aesthetic for the office",
+      "Good quality leather"
+    ],
+    "cons": [
+      "Zero out-of-the-box arch support",
+      "Low internal volume restricts which orthotics you can use"
+    ],
     "status": "tested"
   }
 ]
