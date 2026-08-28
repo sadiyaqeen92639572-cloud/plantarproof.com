@@ -146,6 +146,10 @@ for (const review of reviews) {
   <strong>⏳ Review in progress</strong> — We are currently wear-testing products for this category. Check back soon for measured data and verdicts. <a href="/how-we-test/">See our testing protocol →</a>
 </div>`;
   } else {
+    // Methodology inline block — mirrors child-support-calculator-usa pattern
+    body += `<div class="methodology-block">
+  <strong>📋 Testing methodology:</strong> Each product was worn for <strong>${review.product_slugs.map(s => products.find(p => p.slug === s)).filter(Boolean).reduce((max, p) => Math.max(max, p.tested_days), 0)} days</strong> in standardized footwear (Asics Gel-Kayano 30 + Clarks London). Arch height measured before and after with digital calipers. All products purchased with our own money. Last tested: <strong>${review.last_tested}</strong>. <a href="/how-we-test/">Full protocol →</a>
+</div>`;
     // Keyword-rich intro paragraph
     body += reviewIntros[review.slug] || '';
 
@@ -161,6 +165,7 @@ for (const review of reviews) {
       <section class="product-card" id="${p.slug}">
         <h2>${p.name}</h2>
         ${ratingSchema}
+        <p class="verified-badge">✓ Wear-tested ${p.tested_days} days with digital calipers — see our <a href="/how-we-test/">testing protocol</a></p>
         <table class="spec-table">
           <thead><tr><th>Spec</th><th>Measured</th></tr></thead>
           <tbody>
@@ -287,6 +292,38 @@ for (const guide of guides) {
   }
 
   body += `<section class="medical-disclaimer"><p>⚕️ <strong>Medical disclaimer:</strong> This content is for informational purposes only and does not constitute medical advice. If your heel pain persists beyond 6 weeks, please consult a licensed podiatrist or physiotherapist.</p></section>`;
+
+  // ── Related guides cross-links (horizontal cluster linking) ──
+  const otherGuides = guides.filter(g => g.slug !== guide.slug && g.status === 'published');
+  if (otherGuides.length > 0) {
+    body += `<section class="related-guides">
+  <h2>Related Guides</h2>
+  <ul>`;
+    for (const og of otherGuides) {
+      body += `<li><a href="/${og.slug}/">${og.h1}</a></li>`;
+    }
+    body += `</ul>
+</section>`;
+  }
+
+  // ── "From our tests" box — links to most relevant money page ──
+  const guideToReview = {
+    'plantar-fasciitis-stretches':    { slug: 'best-insoles-for-plantar-fasciitis', label: 'Best Insoles for Plantar Fasciitis' },
+    'plantar-fasciitis-exercises':    { slug: 'best-insoles-for-plantar-fasciitis', label: 'Best Insoles for Plantar Fasciitis' },
+    'how-to-fix-plantar-fasciitis':   { slug: 'best-insoles-for-plantar-fasciitis', label: 'Best Insoles for Plantar Fasciitis' },
+    'plantar-fasciitis-taping':       { slug: 'best-arch-support-plantar-fasciitis', label: 'Best Arch Support for Plantar Fasciitis' },
+    'heel-pain-in-the-morning':       { slug: 'best-plantar-fasciitis-night-splint', label: 'Best Plantar Fasciitis Night Splints' },
+    'plantar-fasciitis-vs-heel-spur': { slug: 'best-insoles-for-plantar-fasciitis', label: 'Best Insoles for Plantar Fasciitis' },
+  };
+  const linked = guideToReview[guide.slug];
+  const linkedReview = linked && reviews.find(r => r.slug === linked.slug && r.status === 'published');
+  if (linkedReview) {
+    body += `<section class="from-our-tests">
+  <h2>From Our Tests</h2>
+  <p>If you're looking for a product that supports your recovery, see our tested list: <a href="/${linkedReview.slug}/"><strong>${linked.label}</strong></a>.</p>
+</section>`;
+  }
+
 
   const graph = [
     {

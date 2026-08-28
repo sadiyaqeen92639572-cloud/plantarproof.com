@@ -51,3 +51,91 @@ th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--bor
   footer { font-size: .78rem; }
   .pros-cons { grid-template-columns: 1fr; }
 }
+
+/* ── E-E-A-T / Methodology badges ── */
+.verified-badge {
+  font-size: .82rem;
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin: 0 0 12px;
+  display: inline-block;
+}
+.verified-badge a { color: #15803d; }
+
+.methodology-block {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid var(--brand);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: .9rem;
+  color: #1e3a5f;
+  margin-bottom: 20px;
+}
+.methodology-block a { color: var(--brand); }
+
+.review-intro { font-size: 1.05rem; line-height: 1.7; }
+.review-meta  { font-size: .85rem; color: var(--muted); margin-top: -8px; }
+
+/* ── Related guides + from-our-tests ── */
+.related-guides {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.related-guides h2 { margin-top: 0; font-size: 1.1rem; }
+.related-guides ul { margin: 8px 0 0; padding-left: 20px; }
+.related-guides li { margin-bottom: 6px; }
+.related-guides a { color: var(--brand); }
+
+.from-our-tests {
+  background: #fefce8;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.from-our-tests h2 { margin-top: 0; font-size: 1.05rem; color: #78350f; }
+.from-our-tests a { color: #92400e; }
+
+/* ── FAQ details/summary ── */
+.faq-section details { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; }
+.faq-section summary { padding: 12px 16px; font-weight: 600; cursor: pointer; list-style: none; }
+.faq-section summary::-webkit-details-marker { display: none; }
+.faq-section summary::before { content: '+ '; color: var(--brand); }
+details[open] summary::before { content: '− '; }
+.faq-section details p { padding: 0 16px 14px; margin: 0; color: var(--muted); }
+
+/* ── Medical disclaimer ── */
+.medical-disclaimer {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: .88rem;
+  color: #7c2d12;
+}
+
+/* ── Changelog ── */
+.changelog-list { list-style: none; padding: 0; }
+.changelog-list li { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: .9rem; }
+
+/* ── Footer disclaimer ── */
+.footer-disclaimer { font-size: .75rem; color: #9ca3af; margin-top: 8px; }
+
+/* ── Buy button ── */
+.buy-btn {
+  display: inline-block;
+  background: var(--brand);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 8px;
+  transition: background .2s;
+}
+.buy-btn:hover { background: #1d4ed8; }
