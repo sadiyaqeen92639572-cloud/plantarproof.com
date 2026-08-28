@@ -121,7 +121,26 @@ for (const review of reviews) {
   if (!isPublished) {
     body += `<div class="review-in-progress">Review in progress — we're currently testing these. Check back soon.</div>`;
   } else {
-    // Render product data if published
+    for (const pSlug of review.product_slugs) {
+      const p = products.find(prod => prod.slug === pSlug);
+      body += `
+      <section class="product-card" id="${p.slug}">
+        <h2>${p.name}</h2>
+        <table class="spec-table">
+          <tr><th>Category</th><td>${p.category}</td></tr>
+          <tr><th>Price</th><td>$${p.price_retail_usd}</td></tr>
+          <tr><th>Arch Height</th><td>${p.arch_height_mm ? p.arch_height_mm + ' mm' : 'N/A'}</td></tr>
+          <tr><th>Heel Cup Depth</th><td>${p.heel_cup_depth_mm ? p.heel_cup_depth_mm + ' mm' : 'N/A'}</td></tr>
+          <tr><th>Weight</th><td>${p.weight_g ? p.weight_g + ' g' : 'N/A'}</td></tr>
+          <tr><th>Days Tested</th><td>${p.tested_days}</td></tr>
+        </table>
+        <div class="review-verdict">${p.verdict}</div>
+        <div class="pros-cons">
+          <div class="pros"><h3>Pros</h3><ul>${p.pros.map(pro => `<li>${pro}</li>`).join('')}</ul></div>
+          <div class="cons"><h3>Cons</h3><ul>${p.cons.map(con => `<li>${con}</li>`).join('')}</ul></div>
+        </div>
+      </section>`;
+    }
   }
   
   const graph = [];
