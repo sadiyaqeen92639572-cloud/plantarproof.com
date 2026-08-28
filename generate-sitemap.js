@@ -1,5 +1,5 @@
 const fs = require('fs');
-const DOMAIN = 'https://theinsolelab.com';
+const DOMAIN = 'https://plantarproof.com';
 const reviews = require('./data/reviews.json');
 const guides = require('./data/guides.json');
 
