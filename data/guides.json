@@ -1,0 +1,178 @@
+[
+  {
+    "slug": "plantar-fasciitis-stretches",
+    "title": "Plantar Fasciitis Stretches That Have Evidence Behind Them",
+    "h1": "Plantar Fasciitis Stretches",
+    "meta": "A guide to plantar fascia stretching and Achilles stretching based on clinical evidence, not fads.",
+    "target_kw": "plantar fasciitis stretches",
+    "body_sections": [
+      {
+        "h2": "The Plantar-Fascia-Specific Stretch",
+        "html": "<p>When looking at stretches for plantar fasciitis, the most widely supported stretch in clinical literature targets the plantar fascia directly. A landmark 2003 trial by DiGiovanni et al. demonstrated that a plantar-fascia-specific stretch yielded better outcomes after 8 weeks compared to traditional Achilles tendon stretching.</p><p>To perform it: sit and cross your affected leg over your other knee. Grab the base of your toes and pull them back toward your shin until you feel a stretch in the arch of your foot. You can massage the fascia with your other hand to ensure it feels tight like a guitar string.</p>"
+      },
+      {
+        "h2": "Calf and Achilles Stretches",
+        "html": "<p>While the specific stretch is highly effective, tight calves are often a contributing factor to plantar fasciitis. Stretching the calf muscles (gastrocnemius and soleus) can help reduce tension on the heel over time. However, stretches are a management tool—if pain persists beyond 6 weeks, please see a professional.</p>"
+      }
+    ],
+    "citations": [
+      {
+        "claim": "Plantar-fascia-specific stretching beat Achilles stretching at 8 weeks",
+        "source": "DiGiovanni et al., JBJS 2003",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12851352/",
+        "year": 2003,
+        "n": 82
+      }
+    ],
+    "faq": [
+      ["How long should I hold a plantar fasciitis stretch?", "Clinical protocols often suggest holding the stretch for 10 seconds and repeating it 10 times, performing the set three times a day."]
+    ],
+    "status": "published",
+    "last_updated": "2026-08-28"
+  },
+  {
+    "slug": "plantar-fasciitis-exercises",
+    "title": "Plantar Fasciitis Exercises: What the Evidence Supports",
+    "h1": "Plantar Fasciitis Exercises",
+    "meta": "The most effective exercises for plantar fasciitis, focusing on high-load strength training backed by clinical trials.",
+    "target_kw": "plantar fasciitis exercises",
+    "body_sections": [
+      {
+        "h2": "High-Load Strength Training",
+        "html": "<p>Historically, plantar fasciitis was treated mostly with stretching and rest. However, a significant study by Rathleff et al. in 2015 showed that high-load strength training—specifically, unilateral heel raises with a towel under the toes—resulted in quicker improvement at three months compared to plantar-specific stretching.</p><p>The concept relies on progressive loading to strengthen the fascia and surrounding tissues, similar to tendinopathy protocols.</p>"
+      },
+      {
+        "h2": "AAOS Guidance",
+        "html": "<p>The American Academy of Orthopaedic Surgeons (AAOS) also supports a combination of stretches and gradual exercises as part of conservative management. It's important to start slowly to avoid aggravating the pain. If symptoms worsen, stop the exercises and consult a professional.</p>"
+      }
+    ],
+    "citations": [
+      {
+        "claim": "High-load strength training improves outcomes compared to stretching alone at 3 months",
+        "source": "Rathleff et al., Scand J Med Sci Sports 2015",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25145882/",
+        "year": 2015,
+        "n": 48
+      }
+    ],
+    "faq": [],
+    "status": "published",
+    "last_updated": "2026-08-28"
+  },
+  {
+    "slug": "how-to-fix-plantar-fasciitis",
+    "title": "How to Fix Plantar Fasciitis: Symptoms, Causes, and Timeline",
+    "h1": "How to Fix Plantar Fasciitis",
+    "meta": "Understand the symptoms, causes, and expected recovery timeline of plantar fasciitis based on medical literature.",
+    "target_kw": "how to fix PF",
+    "body_sections": [
+      {
+        "h2": "Common Symptoms",
+        "html": "<p>The hallmark symptom of plantar fasciitis is sharp pain in the heel with the first steps in the morning, or after a long period of resting. The pain often decreases after a few minutes of walking but may return after long periods of standing.</p>"
+      },
+      {
+        "h2": "Causes and Risk Factors",
+        "html": "<p>It's commonly caused by a sudden increase in activity, working on hard surfaces, obesity, or foot mechanics (such as flat feet or very high arches). It's essentially an overuse injury of the plantar fascia ligament.</p>"
+      },
+      {
+        "h2": "Recovery Timeline",
+        "html": "<p>Plantar fasciitis can be incredibly frustrating because it takes time to heal. According to clinical reviews, the natural history of the condition is generally favorable, with the vast majority of cases resolving within 10 to 12 months with conservative treatment. It is not an overnight fix, and finding the right combination of rest, stretching, and support is key. See a professional if you're struggling to manage the pain.</p>"
+      }
+    ],
+    "citations": [
+      {
+        "claim": "Plantar fasciitis is usually self-limiting and resolves in most patients within 12 months",
+        "source": "Goff and Crawford, Am Fam Physician 2011",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21888301/",
+        "year": 2011,
+        "n": null
+      }
+    ],
+    "faq": [],
+    "status": "published",
+    "last_updated": "2026-08-28"
+  },
+  {
+    "slug": "plantar-fasciitis-taping",
+    "title": "Plantar Fasciitis Taping: Does It Really Help?",
+    "h1": "Plantar Fasciitis Taping",
+    "meta": "The evidence behind taping for plantar fasciitis, including low-Dye taping techniques for short-term pain relief.",
+    "target_kw": "plantar fasciitis taping",
+    "body_sections": [
+      {
+        "h2": "Low-Dye Taping Technique",
+        "html": "<p>Taping the foot can provide temporary support to the arch and reduce tension on the plantar fascia. The \"low-Dye\" taping method is the most studied technique. Evidence suggests it can provide significant short-term pain relief, particularly in the first few weeks of acute pain.</p><p>However, taping is generally not a long-term solution. It's often used by physical therapists to see if orthotics or insoles will be effective—if taping relieves your pain, arch-supporting insoles likely will too.</p>"
+      }
+    ],
+    "citations": [
+      {
+        "claim": "Low-Dye taping is effective for short-term pain relief in plantar fasciitis",
+        "source": "Radford et al., BMC Musculoskelet Disord 2006",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16893475/",
+        "year": 2006,
+        "n": 92
+      }
+    ],
+    "faq": [],
+    "status": "published",
+    "last_updated": "2026-08-28"
+  },
+  {
+    "slug": "heel-pain-in-the-morning",
+    "title": "Why You Have Heel Pain in the Morning (First-Step Pain)",
+    "h1": "Heel Pain in the Morning",
+    "meta": "First-step heel pain in the morning is a hallmark sign of plantar fasciitis. Learn why it happens and what the evidence says.",
+    "target_kw": "heel pain in the morning",
+    "body_sections": [
+      {
+        "h2": "The Hallmark Symptom",
+        "html": "<p>If you experience a sharp, stabbing pain in the bottom of your heel during your first few steps out of bed, you are experiencing the most classic symptom of plantar fasciitis. This happens because the plantar fascia tightens up overnight while you sleep in a relaxed foot position (plantar flexion).</p>"
+      },
+      {
+        "h2": "Why It Hurts",
+        "html": "<p>When you stand up and put weight on the foot, the fascia is suddenly stretched, pulling painfully at its attachment point on the heel bone. Night splints are often used to keep the foot stretched overnight and prevent this morning pain, though evidence on their long-term effectiveness varies.</p>"
+      }
+    ],
+    "citations": [
+      {
+        "claim": "First-step pain in the morning is the most common diagnostic hallmark of plantar fasciitis",
+        "source": "Riddle et al., J Bone Joint Surg Am 2004",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15118005/",
+        "year": 2004,
+        "n": null
+      }
+    ],
+    "faq": [],
+    "status": "published",
+    "last_updated": "2026-08-28"
+  },
+  {
+    "slug": "plantar-fasciitis-vs-heel-spur",
+    "title": "Plantar Fasciitis vs Heel Spur: What's the Difference?",
+    "h1": "Plantar Fasciitis vs Heel Spur",
+    "meta": "Is your pain from plantar fasciitis or a heel spur? We look at what medical imaging studies say about the true cause of heel pain.",
+    "target_kw": "plantar fasciitis vs heel spur",
+    "body_sections": [
+      {
+        "h2": "Spurs Aren't the Cause",
+        "html": "<p>For decades, heel spurs (bony outgrowths on the heel bone) were blamed for causing heel pain. We now know that the spur itself is rarely the cause of the pain. The pain comes from the inflammation and degeneration of the plantar fascia ligament (plantar fasciitis).</p>"
+      },
+      {
+        "h2": "What the Evidence Says",
+        "html": "<p>Imaging studies have shown that many people with zero heel pain have heel spurs, and many people with severe plantar fasciitis have no spurs at all. The spur is likely a consequence of long-term tension rather than the source of the sharp pain.</p>"
+      }
+    ],
+    "citations": [
+      {
+        "claim": "Heel spurs are often present in asymptomatic individuals and are not the primary cause of pain",
+        "source": "McMillan et al., J Foot Ankle Res 2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23000713/",
+        "year": 2012,
+        "n": 321
+      }
+    ],
+    "faq": [],
+    "status": "published",
+    "last_updated": "2026-08-28"
+  }
+]

@@ -1,0 +1,2 @@
+Allow: /
+Sitemap: https://theinsolelab.com/sitemap.xml
