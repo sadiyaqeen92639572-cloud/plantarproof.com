@@ -13,3 +13,6 @@
 ## Adding a guide
 1. Add an entry to `data/guides.json`. Include real citations with valid URLs and years.
 2. Re-run `node generate-pages.js`. The build will fail if citations are missing (`assertGuideCited`).
+
+## Free Companion Tools
+- [Plantar Fasciitis Insole Firmness Calculator](https://sadiyaqeen92639572-cloud.github.io/plantar-fasciitis-insole-firmness-calculator/) — enter body weight, arch type, and daily use to get a target arch-support height in mm and a Shore hardness range. Pairs with the measured durometer and arch-height specs in our insole reviews.
