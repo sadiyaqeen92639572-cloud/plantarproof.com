@@ -5,7 +5,7 @@ const DOMAIN = 'https://plantarproof.com';
 const YEAR = new Date().getFullYear();
 const LAST_REVIEWED = '2026-08-28';
 const AUTHOR_NAME = 'Plantar Proof Editorial Team';
-const GSC_TAG = '';
+const GSC_TAG = 'F4n1mlT_5cIUhm2QgRgmKz03xWEk0X4kuytsemlVR2g';
 const ORG = {
   '@type': 'Organization',
   name: 'Plantar Proof',
