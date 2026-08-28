@@ -1,14 +1,14 @@
 const fs = require('fs');
 const path = require('path');
 
-const DOMAIN = 'https://theinsolelab.com';
+const DOMAIN = 'https://plantarproof.com';
 const YEAR = new Date().getFullYear();
 const LAST_REVIEWED = '2026-08-28';
-const AUTHOR_NAME = 'The Insole Lab Editorial Team';
+const AUTHOR_NAME = 'Plantar Proof Editorial Team';
 const GSC_TAG = '';
 const ORG = {
   '@type': 'Organization',
-  name: 'The Insole Lab',
+  name: 'Plantar Proof',
   legalName: 'Gesmine-Invest Limited',
   url: DOMAIN,
   identifier: { '@type': 'PropertyValue', propertyID: 'UK Company Number', value: '14120136' },
@@ -46,7 +46,7 @@ function layout({ title, description, canonicalPath, h1, subtitle, jsonLd, bodyH
 <body>
 <div class="disclosure-banner">⚠️ <strong>Affiliate Disclosure:</strong> Some links on this page are affiliate links — if you buy through them we may earn a small commission at no extra cost to you. This never influences which products we recommend. We purchase every product with our own money. <a href="/disclosure/">Full disclosure →</a></div>
 <header>
-<a href="/" class="site-logo">The Insole Lab</a>
+<a href="/" class="site-logo">Plantar Proof</a>
 <nav class="header-nav">
   <a href="/best-insoles-for-plantar-fasciitis/">Insoles</a>
   <a href="/best-shoes-for-plantar-fasciitis/">Shoes</a>
@@ -61,8 +61,8 @@ ${subtitle ? `<p class="subtitle">${subtitle}</p>` : ''}
 ${bodyHtml}
 </main>
 <footer>
-<p>The Insole Lab is published by <strong>Gesmine-Invest Limited</strong>, registered UK company number 14120136, Hardy House, 269 Poynders Gardens, London SW4 8PQ, United Kingdom.</p>
-<p><a href="/about/">About</a> · <a href="/how-we-test/">How We Test</a> · <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/changelog/">Changelog</a> · © ${YEAR} The Insole Lab.</p>
+<p>Plantar Proof is published by <strong>Gesmine-Invest Limited</strong>, registered UK company number 14120136, Hardy House, 269 Poynders Gardens, London SW4 8PQ, United Kingdom.</p>
+<p><a href="/about/">About</a> · <a href="/how-we-test/">How We Test</a> · <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/changelog/">Changelog</a> · © ${YEAR} Plantar Proof.</p>
 <p class="footer-disclaimer">Content on this site is for informational purposes only and is not a substitute for professional medical advice. If pain persists beyond 6 weeks, please consult a licensed healthcare provider.</p>
 </footer>
 </body>
@@ -367,15 +367,15 @@ for (const guide of guides) {
 
 // /about/
 write('about', layout({
-  title: 'About The Insole Lab — Who We Are and How We Work',
-  description: 'The Insole Lab is an independent product review site for plantar fasciitis relief products. We test everything we recommend with our own money.',
+  title: 'About Plantar Proof — Who We Are and How We Work',
+  description: 'Plantar Proof is an independent product review site for plantar fasciitis relief products. We test everything we recommend with our own money.',
   canonicalPath: '/about/',
-  h1: 'About The Insole Lab',
-  jsonLd: { '@context': 'https://schema.org', '@graph': [{ '@type': 'AboutPage', name: 'About The Insole Lab' }, ORG] },
+  h1: 'About Plantar Proof',
+  jsonLd: { '@context': 'https://schema.org', '@graph': [{ '@type': 'AboutPage', name: 'About Plantar Proof' }, ORG] },
   bodyHtml: `
 <section>
   <h2>Who We Are</h2>
-  <p>The Insole Lab is an independent review site dedicated exclusively to plantar fasciitis relief products — insoles, orthotics, night splints, supportive shoes, and braces. We are not medical professionals. Our content is informational only and should not be treated as medical advice.</p>
+  <p>Plantar Proof is an independent review site dedicated exclusively to plantar fasciitis relief products — insoles, orthotics, night splints, supportive shoes, and braces. We are not medical professionals. Our content is informational only and should not be treated as medical advice.</p>
   <p>The site is published by <strong>Gesmine-Invest Limited</strong> (UK Company Number 14120136), registered at Hardy House, 269 Poynders Gardens, London, SW4 8PQ, United Kingdom.</p>
 </section>
 <section>
@@ -402,7 +402,7 @@ write('about', layout({
 
 // /how-we-test/
 write('how-we-test', layout({
-  title: 'How We Test Insoles and Plantar Fasciitis Products — The Insole Lab',
+  title: 'How We Test Insoles and Plantar Fasciitis Products — Plantar Proof',
   description: 'A full explanation of our product testing protocol: same shoes, 42 days per model, measured arch height, durometer, heel-cup depth, weight, and durability.',
   canonicalPath: '/how-we-test/',
   h1: 'How We Test',
@@ -410,7 +410,7 @@ write('how-we-test', layout({
   bodyHtml: `
 <section>
   <h2>Our Core Principle</h2>
-  <p>We only recommend what we have physically tested. Every product reviewed on The Insole Lab was <strong>purchased with our own money</strong>. No brands sent us free products in exchange for reviews.</p>
+  <p>We only recommend what we have physically tested. Every product reviewed on Plantar Proof was <strong>purchased with our own money</strong>. No brands sent us free products in exchange for reviews.</p>
 </section>
 <section>
   <h2>Standardized Footwear</h2>
@@ -451,14 +451,14 @@ write('how-we-test', layout({
 
 // /disclosure/
 write('disclosure', layout({
-  title: 'Affiliate Disclosure — The Insole Lab',
-  description: 'Full FTC-compliant affiliate disclosure for The Insole Lab.',
+  title: 'Affiliate Disclosure — Plantar Proof',
+  description: 'Full FTC-compliant affiliate disclosure for Plantar Proof.',
   canonicalPath: '/disclosure/',
   h1: 'Affiliate Disclosure',
   jsonLd: { '@context': 'https://schema.org', '@graph': [ORG] },
   bodyHtml: `
 <section>
-  <p>The Insole Lab participates in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. Some links on this site are affiliate links — if you click them and purchase a product, we may earn a small commission at no additional cost to you.</p>
+  <p>Plantar Proof participates in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. Some links on this site are affiliate links — if you click them and purchase a product, we may earn a small commission at no additional cost to you.</p>
   <p><strong>This does not influence our reviews, ratings, or recommendations.</strong> We purchase every product we review with our own money. Affiliate commissions help us fund the ongoing cost of buying and testing products.</p>
   <p>This disclosure is made in compliance with the FTC's guidelines on endorsements and testimonials.</p>
 </section>`
@@ -466,8 +466,8 @@ write('disclosure', layout({
 
 // /privacy/
 write('privacy', layout({
-  title: 'Privacy Policy — The Insole Lab',
-  description: 'Privacy policy for The Insole Lab.',
+  title: 'Privacy Policy — Plantar Proof',
+  description: 'Privacy policy for Plantar Proof.',
   canonicalPath: '/privacy/',
   h1: 'Privacy Policy',
   jsonLd: { '@context': 'https://schema.org', '@graph': [ORG] },
@@ -489,8 +489,8 @@ write('privacy', layout({
 
 // /changelog/
 write('changelog', layout({
-  title: 'Changelog — The Insole Lab',
-  description: 'A record of all significant updates to The Insole Lab.',
+  title: 'Changelog — Plantar Proof',
+  description: 'A record of all significant updates to Plantar Proof.',
   canonicalPath: '/changelog/',
   h1: 'Changelog',
   jsonLd: { '@context': 'https://schema.org', '@graph': [ORG] },
