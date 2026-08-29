@@ -13,10 +13,10 @@
       "aliexpress-generic-insole"
     ],
     "faq": [
-      [
-        "Do insoles help plantar fasciitis?",
-        "Yes, firm orthotic insoles can help support the arch and reduce tension on the plantar fascia, which is a common approach for relief."
-      ]
+      ["Do insoles help plantar fasciitis?", "Yes. Firm orthotic insoles support the arch and reduce tension on the plantar fascia, which is a standard first-line approach for relief. In our 6-week test the firm shells (PowerStep Pinnacle, Superfeet Green) held their shape with no measurable compression, while a cheap soft insole lost 2.5 mm of arch height in 3 weeks."],
+      ["What is the best insole for plantar fasciitis?", "PowerStep Pinnacle was the best balance in our tests: an 18 mm arch that held its shape with zero measurable compression after 42 days, comfortable for all-day wear after a 2-day adjustment. Superfeet Green is firmer and better for heavy standing but has a harder 3-day break-in and won't fit low-volume shoes."],
+      ["Soft or firm insoles for plantar fasciitis?", "Firm. The fascia needs the arch physically held up, and soft foam compresses until it no longer does that. Our budget soft insole lost 2.5 mm of arch height in 3 weeks; the firm PowerStep and Superfeet showed none after 6 weeks."],
+      ["How long until insoles help plantar fasciitis?", "Expect some relief within 1-2 weeks and steady improvement over weeks, not days. Push through a short arch-pressure adjustment period (2 days for PowerStep, 3 for Superfeet in our test). Pain that keeps rising after two weeks means the arch profile is wrong for your foot."]
     ],
     "status": "published",
     "last_updated": "2026-08-28",
@@ -33,7 +33,11 @@
       "superfeet-green",
       "powerstep-pinnacle"
     ],
-    "faq": [],
+    "faq": [
+      ["How much arch support do you need for plantar fasciitis?", "The two firmest supports we measured were Superfeet Green (19.5 mm arch height) and PowerStep Pinnacle (18 mm). Both held their shape with no measurable compression after 42 days. More height isn't automatically better: Superfeet's rigidity caused a painful 3-day break-in and won't fit low-volume dress shoes, while the PowerStep's 18 mm offloaded the fascia with only mild pressure for the first 2 days."],
+      ["Superfeet Green vs PowerStep Pinnacle for plantar fasciitis?", "PowerStep Pinnacle for most people: nearly the same support (18 vs 19.5 mm) with an easier break-in and it fits more shoes. Choose Superfeet Green only if you have high arches, want maximum rigidity, and wear deep shoes: it was the firmer of the two and best for all-day standing."],
+      ["Can too much arch support make plantar fasciitis worse?", "It can cause days to a couple of weeks of arch soreness during break-in (we logged 3 days with Superfeet Green, 2 with PowerStep). That adaptation pain is normal. Pain that keeps increasing past two weeks means the arch profile is wrong for your foot: reduce the support height or see a podiatrist."]
+    ],
     "status": "published",
     "last_updated": "2026-08-28",
     "last_tested": "2026-07-12"
@@ -49,7 +53,11 @@
       "asics-gel-kayano-30",
       "clarks-london"
     ],
-    "faq": [],
+    "faq": [
+      ["Do you need special shoes for plantar fasciitis, or just insoles?", "The insole matters more, but the shoe has to accept it. We ran the entire 6-week test in the Asics Gel-Kayano 30 (D width) specifically because it fits a thick orthotic like the PowerStep Pinnacle. The Clarks London looks right for the office but its low internal volume rejects bulky orthotics such as Superfeet Green."],
+      ["Is the Asics Gel-Kayano 30 good for plantar fasciitis?", "It was our daily baseline shoe for the whole test. The maximal heel cushioning and stability frame noticeably cut end-of-day heel fatigue, and the D width takes a full-size orthotic. Downsides: it's heavy (303 g) and expensive. It's a shoe-plus-orthotic system, not a fix on its own."],
+      ["Can I wear dress shoes with plantar fasciitis?", "Yes, but the stock insole in most dress shoes (the Clarks London included) is flat with zero arch support, so you need a slim orthotic. Low-volume dress shoes only fit slim supports, which rules out a rigid full-size shell like Superfeet Green. Choose the shoe and the insole together."]
+    ],
     "status": "published",
     "last_updated": "2026-08-28",
     "last_tested": "2026-07-12"
@@ -64,7 +72,11 @@
     "product_slugs": [
       "generic-dorsal-night-splint"
     ],
-    "faq": [],
+    "faq": [
+      ["Do plantar fasciitis night splints actually work?", "The mechanism is sound: holding the foot dorsiflexed overnight stops the fascia tightening, which is what causes first-step morning pain. Compliance is the problem. In our 6-week test the dorsal splint caused constant mid-night awakenings and was abandoned most nights, and a splint you don't wear does nothing. Clinical evidence on long-term benefit is mixed for the same reason."],
+      ["Dorsal vs boot night splint for plantar fasciitis?", "We tested a dorsal (low-profile, front-of-shin) splint because boot-style splints are bulkier and even harder to sleep in. The dorsal design is the more wearable of the two and still disrupted sleep. If mornings are your worst symptom, try a dorsal splint first and expect an adjustment period."],
+      ["What can I do about morning heel pain if I can't tolerate a night splint?", "Before the first step, stretch the calf and roll the arch on a frozen bottle for 2-3 minutes while still sitting. A supportive slipper by the bed (we tested the Vionic Relax II) means your first weight-bearing step lands on arch support instead of a bare floor. See our morning heel pain guide for the full routine."]
+    ],
     "status": "published",
     "last_updated": "2026-08-28",
     "last_tested": "2026-07-12"
@@ -79,7 +91,11 @@
     "product_slugs": [
       "bauerfeind-malleotrain-plus"
     ],
-    "faq": [],
+    "faq": [
+      ["Does a plantar fasciitis brace work better than an insole?", "Not in our test. The Bauerfeind MalleoTrain Plus gave exceptional ankle stabilisation but didn't reduce plantar fasciitis pain any more than a standard orthotic, and at $89.90 it costs more than the insoles we recommend. A brace earns its price if you also have ankle instability; for isolated plantar fasciitis it's overkill."],
+      ["Sleeve, ankle brace, or boot for plantar fasciitis?", "Compression sleeves are cheapest and fine for mild daytime relief. Rigid ankle braces like the Bauerfeind add stability but bulk. Walking boots are only for severe acute flare-ups under medical guidance. We tested the rigid ankle type and it was too thick for regular shoes."],
+      ["Can you wear a plantar fasciitis brace all day?", "The Bauerfeind is medical-grade and comfortable against the skin, but it won't fit inside normal shoes, so all-day wear means sandals or staying home. For all-day support inside work shoes, an orthotic insole is the practical choice."]
+    ],
     "status": "published",
     "last_updated": "2026-08-28",
     "last_tested": "2026-07-12"
@@ -108,7 +124,11 @@
       "superfeet-green",
       "powerstep-pinnacle"
     ],
-    "faq": [],
+    "faq": [
+      ["What are the best insoles for standing on concrete all day?", "Superfeet Green was our top pick for sustained standing: very firm, and it held its shape with no measurable compression over 42 days, so it doesn't collapse under an 8-hour shift. PowerStep Pinnacle is the more comfortable all-rounder if Superfeet's rigidity is too much."],
+      ["Cushioned or firm insoles for standing all day?", "Firm. Soft foam feels good for an hour then bottoms out: our cheap AliExpress test insole lost 2.5 mm of arch height in 3 weeks. A firm supportive shell (Superfeet Green, PowerStep Pinnacle) keeps the arch loaded and the heel stable for the whole shift."],
+      ["How often should I replace work insoles?", "Firm supports like Superfeet Green and PowerStep Pinnacle showed no shape loss at 42 days and should last many months of daily use. Budget foam insoles visibly compress in about 5 weeks (we saw it with Dr. Scholl's), so replace those every 1-2 months or the support is gone."]
+    ],
     "status": "published",
     "last_updated": "2026-08-28",
     "last_tested": "2026-07-12"
@@ -123,7 +143,11 @@
     "product_slugs": [
       "vionic-relax-ii"
     ],
-    "faq": [],
+    "faq": [
+      ["Do supportive slippers help plantar fasciitis?", "Yes. Walking barefoot on hard floors is one of the worst things for the fascia. The Vionic Relax II has a genuine 17 mm built-in arch and eliminated our pain when walking on hard tile at home. Keep a pair by the bed so your first morning steps land on support."],
+      ["Is the Vionic Relax II worth $60 for a slipper?", "In our 6 weeks it held up over 120+ hours of wear with no arch breakdown, and the adjustable strap stops the foot sliding. It's indoor-only, so it's a second purchase on top of outdoor shoes, but for anyone with bad morning pain it was the highest-value item we tested."],
+      ["Are flip-flops or slides OK for plantar fasciitis?", "Only ones with a real contoured arch. Flat flip-flops offer nothing and force the toes to grip, which loads the fascia. The Vionic Relax II works because the arch is moulded in and the strap holds the foot in place: look for that, not a flat footbed."]
+    ],
     "status": "published",
     "last_updated": "2026-08-28",
     "last_tested": "2026-07-12"
@@ -138,7 +162,11 @@
     "product_slugs": [
       "dr-scholls-heavy-duty"
     ],
-    "faq": [],
+    "faq": [
+      ["Do Dr. Scholl's insoles work for plantar fasciitis?", "Short-term, yes. The Heavy Duty Support gave immediate comfort with no break-in and a usable 16 mm arch. The problem is durability: the foam compressed visibly after 35 days in our test, so the support fades in about a month."],
+      ["Dr. Scholl's vs PowerStep for plantar fasciitis?", "PowerStep Pinnacle has a firmer 18 mm arch and showed zero compression at 42 days, so it lasts far longer. Dr. Scholl's Heavy Duty is about a third of the price and fine as a starter or backup, but budget to replace it every 4-6 weeks."],
+      ["How long do Dr. Scholl's insoles last?", "About 5 weeks of daily wear before the foam noticeably flattens, based on our 42-day test. If you're on your feet all day, expect less. Firm shell insoles like Superfeet and PowerStep hold their shape for months by comparison."]
+    ],
     "status": "published",
     "last_updated": "2026-08-28",
     "last_tested": "2026-07-12"
