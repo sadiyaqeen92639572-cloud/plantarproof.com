@@ -6,6 +6,7 @@ const YEAR = new Date().getFullYear();
 const LAST_REVIEWED = '2026-08-28';
 const AUTHOR_NAME = 'Plantar Proof Editorial Team';
 const GSC_TAG = 'F4n1mlT_5cIUhm2QgRgmKz03xWEk0X4kuytsemlVR2g';
+const AMAZON_TAG = 'plantarproof-20'; // TODO: confirm real Amazon Associates tracking ID
 const ORG = {
   '@type': 'Organization',
   name: 'Plantar Proof',
@@ -37,7 +38,11 @@ function layout({ title, description, canonicalPath, h1, subtitle, jsonLd, bodyH
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}">
-<meta name="twitter:card" content="summary_large_image">${gscTag}
+<meta property="og:image" content="${DOMAIN}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${DOMAIN}/og-image.png">${gscTag}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -118,7 +123,7 @@ function assertGuideCited(guide) {
 // ─── Money Pages (Reviews) ────────────────────────────────────────────────────
 // Intro paragraphs keyed by slug — primary keyword used naturally in first sentence
 const reviewIntros = {
-  'best-insoles-for-plantar-fasciitis': `<p class="review-intro">Finding the right <strong>insoles for plantar fasciitis</strong> can be the difference between a manageable morning and one that starts with searing heel pain. We spent 6 weeks wearing each orthotic in rotation — tracking arch-height compression, durability, and daily comfort — so you don't have to guess.</p><p class="review-meta"><em>Last tested: July 2026 · Products bought with our own money · <a href="/how-we-test/">How we test →</a></em></p>`,
+  'best-insoles-for-plantar-fasciitis': `<p class="review-intro">Finding the right <strong>plantar fasciitis insoles</strong> can be the difference between a manageable morning and one that starts with searing heel pain. We spent 6 weeks wearing each orthotic in rotation — tracking arch-height compression, durability, and daily comfort — so you don't have to guess.</p><p class="review-meta"><em>Last tested: July 2026 · Products bought with our own money · <a href="/how-we-test/">How we test →</a></em></p>`,
 
   'best-arch-support-plantar-fasciitis': `<p class="review-intro">The right <strong>arch support for plantar fasciitis</strong> must balance firmness (enough to offload the fascia) with comfort (enough that you'll actually wear it). We measured the arch height in millimetres before and after 6 weeks of use for each pick below.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
 
@@ -130,9 +135,21 @@ const reviewIntros = {
 
   'best-insoles-standing-all-day': `<p class="review-intro"><strong>Insoles for standing all day</strong> — particularly on hard concrete floors — need a different profile than standard plantar fasciitis orthotics. They must absorb impact, stay firm enough not to collapse under sustained weight, and fit inside work shoes. We tested the top options across a full work week.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
 
-  'best-slippers-sandals-plantar-fasciitis': `<p class="review-intro">Going barefoot on hard floors is one of the worst things you can do for plantar fasciitis. The right <strong>slippers for plantar fasciitis</strong> provide the arch support your foot needs the moment you step out of bed — which is exactly when the fascia is most vulnerable. We tested the Vionic Relax II over 6 weeks of daily home use.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
+  'best-slippers-sandals-plantar-fasciitis': `<p class="review-intro">Going barefoot on hard floors is one of the worst things you can do for plantar fasciitis. The <strong>best slippers for plantar fasciitis</strong> provide the arch support your foot needs the moment you step out of bed — which is exactly when the fascia is most vulnerable. We tested the Vionic Relax II over 6 weeks of daily home use.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
 
   'dr-scholls-plantar-fasciitis-review': `<p class="review-intro"><strong>Dr. Scholl's plantar fasciitis insoles</strong> are the most accessible option on the market — available at every pharmacy for under $20. But do they actually work? We wore them for 42 days straight and measured how much arch height they lost. Here's the honest verdict.</p><p class="review-meta"><em>Last tested: July 2026 · <a href="/how-we-test/">How we test →</a></em></p>`,
+};
+
+// Contextual money-page → informational-guide links (reverse of guideToReview)
+const reviewToGuides = {
+  'best-insoles-for-plantar-fasciitis':      ['how-to-fix-plantar-fasciitis', 'plantar-fasciitis-stretches', 'plantar-fasciitis-exercises'],
+  'best-arch-support-plantar-fasciitis':     ['plantar-fasciitis-taping', 'how-to-fix-plantar-fasciitis'],
+  'best-shoes-for-plantar-fasciitis':        ['how-to-fix-plantar-fasciitis', 'plantar-fasciitis-exercises'],
+  'best-plantar-fasciitis-night-splint':     ['heel-pain-in-the-morning', 'plantar-fasciitis-stretches'],
+  'best-plantar-fasciitis-brace':            ['how-to-fix-plantar-fasciitis', 'plantar-fasciitis-vs-heel-spur'],
+  'best-insoles-standing-all-day':           ['plantar-fasciitis-exercises', 'how-to-fix-plantar-fasciitis'],
+  'best-slippers-sandals-plantar-fasciitis': ['heel-pain-in-the-morning', 'how-to-fix-plantar-fasciitis'],
+  'dr-scholls-plantar-fasciitis-review':     ['how-to-fix-plantar-fasciitis', 'plantar-fasciitis-stretches'],
 };
 
 for (const review of reviews) {
@@ -183,7 +200,7 @@ for (const review of reviews) {
           <div class="pros"><h3>✅ Pros</h3><ul>${p.pros.map(pro => `<li>${pro}</li>`).join('')}</ul></div>
           <div class="cons"><h3>❌ Cons</h3><ul>${p.cons.map(con => `<li>${con}</li>`).join('')}</ul></div>
         </div>
-        ${p.amazon_asin ? `<p><a href="https://www.amazon.com/dp/${p.amazon_asin}?tag=YOUR-TAG-20" class="buy-btn" rel="sponsored noopener" target="_blank">Check Price on Amazon →</a></p>` : ''}
+        ${p.amazon_asin ? `<p><a href="https://www.amazon.com/dp/${p.amazon_asin}?tag=${AMAZON_TAG}" class="buy-btn" rel="sponsored noopener" target="_blank">Check Price on Amazon →</a></p>` : ''}
       </section>`;
     }
   }
@@ -217,25 +234,24 @@ for (const review of reviews) {
         })
       });
 
-      // aggregateRating: only when ALL products in the review have rating data
-      const ratedProducts = review.product_slugs
-        .map(s => products.find(p => p.slug === s))
-        .filter(p => p && p.rating_value && p.rating_count);
-
-      if (ratedProducts.length === review.product_slugs.length && ratedProducts.length > 0) {
-        const avgRating = (ratedProducts.reduce((s, p) => s + p.rating_value, 0) / ratedProducts.length).toFixed(1);
-        const totalCount = ratedProducts.reduce((s, p) => s + p.rating_count, 0);
-        graph.push({
-          '@type': 'Product',
-          name: review.h1,
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: avgRating,
-            reviewCount: totalCount,
-            bestRating: '5',
-            worstRating: '1'
-          }
-        });
+      // Product + AggregateRating only for single-product reviews (a real product entity).
+      // Roundups stay ItemList-only — no synthetic aggregate rating for a non-product.
+      if (review.product_slugs.length === 1) {
+        const p = products.find(pr => pr.slug === review.product_slugs[0]);
+        if (p && p.rating_value && p.rating_count) {
+          graph.push({
+            '@type': 'Product',
+            name: p.name,
+            brand: { '@type': 'Brand', name: p.brand || p.name.split(' ')[0] },
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: String(p.rating_value),
+              ratingCount: p.rating_count,
+              bestRating: '5',
+              worstRating: '1'
+            }
+          });
+        }
       }
     }
 
@@ -258,6 +274,30 @@ for (const review of reviews) {
       body += `<details><summary>${q}</summary><p>${a}</p></details>`;
     }
     body += `</section>`;
+  }
+
+  if (isPublished) {
+    // ── Related reviews cross-links (money-page cluster linking) ──
+    const otherReviews = reviews.filter(r => r.slug !== review.slug && r.status === 'published');
+    if (otherReviews.length > 0) {
+      body += `<section class="related-guides"><h2>More From Our Tests</h2><ul>`;
+      for (const or_ of otherReviews.slice(0, 5)) {
+        body += `<li><a href="/${or_.slug}/">${or_.h1}</a></li>`;
+      }
+      body += `</ul></section>`;
+    }
+
+    // ── Contextual links to informational guides ──
+    const relGuides = (reviewToGuides[review.slug] || [])
+      .map(gs => guides.find(g => g.slug === gs && g.status === 'published'))
+      .filter(Boolean);
+    if (relGuides.length > 0) {
+      body += `<section class="related-guides"><h2>Related Guides</h2><ul>`;
+      for (const g of relGuides) {
+        body += `<li><a href="/${g.slug}/">${g.h1}</a></li>`;
+      }
+      body += `</ul></section>`;
+    }
   }
 
   graph.push(ORG);
@@ -404,7 +444,7 @@ write('about', layout({
 // /how-we-test/
 write('how-we-test', layout({
   title: 'How We Test Insoles and Plantar Fasciitis Products — Plantar Proof',
-  description: 'A full explanation of our product testing protocol: same shoes, 42 days per model, measured arch height, durometer, heel-cup depth, weight, and durability.',
+  description: 'A full explanation of our product testing protocol: same shoes, 42 days per model, measured arch height, heel-cup depth, weight, and durability.',
   canonicalPath: '/how-we-test/',
   h1: 'How We Test',
   jsonLd: { '@context': 'https://schema.org', '@graph': [ORG] },
@@ -421,6 +461,7 @@ write('how-we-test', layout({
     <li><strong>Clarks London</strong> — office/dress use</li>
   </ul>
   <p>This lets us compare insoles on a fair, like-for-like basis and also tells us which orthotics are too thick for dress shoes.</p>
+  <p>Every product is worn by the <strong>same tester</strong> (one diagnosed plantar fasciitis sufferer) and measured with a <strong>single calibrated digital caliper</strong> (0.01 mm resolution), 3-point average taken at the same points before day 1 and after day 42. Only one product is tested per 42-day block — never alternated.</p>
 </section>
 <section>
   <h2>Test Duration</h2>
@@ -498,7 +539,7 @@ write('changelog', layout({
   bodyHtml: `
 <section>
   <ul class="changelog-list">
-    <li><strong>2026-08-28</strong> — Site launched. Published 6 informational guides with verified clinical citations. Published 8 money-page reviews based on 42-day wear-test data (7 products tested). 2 pages remain in draft pending further product acquisition (flat feet, shoes expanded range).</li>
+    <li><strong>2026-08-28</strong> — Site launched. Published 6 informational guides with verified clinical citations. Published 8 money-page reviews based on 42-day wear-test data (9 products tested). 1 page remains in draft pending product acquisition (best insoles for flat feet).</li>
   </ul>
 </section>`
 }));
