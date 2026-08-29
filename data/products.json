@@ -12,6 +12,7 @@
     "heel_cup_depth_mm": 12,
     "tested_days": 42,
     "verdict": "The best balance of comfort and support. I wore it all day without discomfort after a short adaptation period. Excellent durability—no deformation after 6 weeks.",
+    "shape_retention": "Excellent — no visible deformation after 42 days",
     "pros": [
       "Comfortable for all-day wear",
       "Excellent durability (held its shape perfectly)",
@@ -35,6 +36,7 @@
     "heel_cup_depth_mm": 5.4,
     "tested_days": 42,
     "verdict": "Extremely firm and perfect for long days standing, but the break-in period is painful. Recommended only for deep shoes and feet that prefer rigid support.",
+    "shape_retention": "Excellent — retained rigid shape, no measurable compression",
     "pros": [
       "Very firm and rigid support",
       "Retains its shape perfectly",
@@ -59,6 +61,7 @@
     "heel_cup_depth_mm": 10.5,
     "tested_days": 42,
     "verdict": "Good value and immediate comfort with no break-in required. However, the foam compressed visibly after just 35 days. Good for a tight budget, but expect to replace it frequently.",
+    "shape_retention": "Poor — foam compressed visibly by day 35",
     "pros": [
       "Immediate comfort, no break-in needed",
       "Very affordable"
@@ -82,6 +85,7 @@
     "heel_cup_depth_mm": 11,
     "tested_days": 42,
     "verdict": "An absolute game-changer for wearing around the house. Eliminated my pain when walking on hard tile floors. The adjustable strap keeps the foot secure.",
+    "shape_retention": "Good — no arch breakdown over 120+ hours of wear",
     "pros": [
       "Excellent built-in arch support",
       "Adjustable strap for a secure fit",
@@ -105,6 +109,7 @@
     "heel_cup_depth_mm": 8,
     "tested_days": 42,
     "verdict": "Provides exceptional ankle stability, but it's too thick for everyday dress shoes. Excellent if you have ankle instability, but overkill for isolated plantar fasciitis.",
+    "shape_retention": "Good — held structure over 42 days (no arch element)",
     "pros": [
       "Exceptional ankle stabilization",
       "High-quality medical grade materials"
@@ -129,6 +134,7 @@
     "heel_cup_depth_mm": 9,
     "tested_days": 21,
     "verdict": "A disposable product. Comfortable for the first 10 days, but lost 2.5mm of arch height in just 3 weeks due to cheap foam compression. Strictly for short-term emergencies.",
+    "shape_retention": "Fail — lost ~2.5 mm arch height by week 3",
     "pros": [
       "Extremely cheap",
       "Decent initial comfort"
@@ -152,6 +158,7 @@
     "heel_cup_depth_mm": 12,
     "tested_days": 42,
     "verdict": "Likely effective in theory, but practically impossible to sleep in. It caused constant nighttime awakenings and discomfort, leading me to abandon it most nights.",
+    "shape_retention": "N/A — night splint, no arch component",
     "pros": [
       "Inexpensive"
     ],
@@ -175,6 +182,7 @@
     "heel_cup_depth_mm": null,
     "tested_days": 42,
     "verdict": "My daily baseline shoe during the 6-week test. Its maximal cushioning and 4D Guidance System provided excellent stability and significantly reduced end-of-day heel fatigue.",
+    "shape_retention": "N/A — baseline test shoe",
     "pros": [
       "Generous heel cushioning",
       "Excellent lateral stability",
@@ -199,6 +207,7 @@
     "heel_cup_depth_mm": null,
     "tested_days": 42,
     "verdict": "Used for office days during the test. The stock insole is completely flat and useless for plantar fasciitis. An orthotic is mandatory, but beware: thick models like Superfeet Green will not fit in this shoe.",
+    "shape_retention": "N/A — baseline test shoe",
     "pros": [
       "Professional aesthetic for the office",
       "Good quality leather"

@@ -193,6 +193,7 @@ for (const review of reviews) {
           <tr><td>Heel Cup Depth</td><td>${p.heel_cup_depth_mm != null ? p.heel_cup_depth_mm + ' mm' : 'N/A'}</td></tr>
           <tr><td>Weight</td><td>${p.weight_g != null ? p.weight_g + ' g' : 'N/A'}</td></tr>
           <tr><td>Days Tested</td><td>${p.tested_days} days</td></tr>
+          ${p.shape_retention ? `<tr><td>Shape Retention</td><td>${p.shape_retention}</td></tr>` : ''}
           </tbody>
         </table>
         <div class="review-verdict"><strong>Our Verdict:</strong> ${p.verdict}</div>
