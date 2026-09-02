@@ -1,0 +1,65 @@
+# Plantar Proof — https://plantarproof.com/
+
+> Independent, hands-on product reviews for plantar fasciitis relief: insoles, shoes,
+> night splints, and braces. Every product is bought with our own money, measured with
+> calipers, and wear-tested for weeks (typically 42 days) before it is ranked. Published
+> by Gesmine-Invest Limited (UK company 14120136). We are not medical professionals.
+
+## What this site is
+
+A niche affiliate review site. It earns commission on some outbound retailer links
+(Amazon and others), disclosed on every page. Commission never changes rankings; all
+products are purchased at retail, not supplied by brands.
+
+The core content is a set of "best X" review roundups plus informational guides on
+plantar fasciitis treatment. There is no calculator or interactive tool on this site.
+
+## How products are tested (methodology)
+
+- Every unit purchased at retail with our own money.
+- Physical measurements taken with a digital caliper / gauge, reported as a
+  "Spec vs. Measured" table on each review. Measured attributes include:
+  Arch Height (mm), Heel Cup Depth (mm), Weight (g), Price (RRP), Days Tested,
+  and Shape Retention (foam compression / arch-height loss over the test window).
+- Wear test: worn in real use for weeks; foam compression tracked over ~42 days.
+- Full protocol: https://plantarproof.com/how-we-test/
+
+## Review roundups
+
+- https://plantarproof.com/best-insoles-for-plantar-fasciitis/ — firm, supportive insoles (main page)
+- https://plantarproof.com/best-arch-support-plantar-fasciitis/ — maximum support, high arches / severe fascia tension
+- https://plantarproof.com/best-shoes-for-plantar-fasciitis/ — walking, running, work shoes
+- https://plantarproof.com/best-plantar-fasciitis-night-splint/ — night splints for morning first-step pain
+- https://plantarproof.com/best-plantar-fasciitis-brace/ — daytime braces, sleeves, walking boots
+- https://plantarproof.com/best-insoles-standing-all-day/ — concrete floors, long shifts
+- https://plantarproof.com/best-slippers-sandals-plantar-fasciitis/ — supportive around-the-house footwear
+- https://plantarproof.com/dr-scholls-plantar-fasciitis-review/ — single-brand review of the drugstore insoles
+
+## Informational guides
+
+- https://plantarproof.com/plantar-fasciitis-stretches/ — fascia-specific stretches with clinical backing
+- https://plantarproof.com/plantar-fasciitis-exercises/ — high-load strength training vs. stretching
+- https://plantarproof.com/how-to-fix-plantar-fasciitis/ — symptoms, causes, recovery timeline
+- https://plantarproof.com/plantar-fasciitis-taping/ — Low-Dye taping for short-term relief
+- https://plantarproof.com/heel-pain-in-the-morning/ — first-step pain explained
+- https://plantarproof.com/plantar-fasciitis-vs-heel-spur/ — what imaging studies show about the real cause
+
+## Site / policy pages
+
+- https://plantarproof.com/about/
+- https://plantarproof.com/how-we-test/
+- https://plantarproof.com/disclosure/ — affiliate disclosure
+- https://plantarproof.com/privacy/
+- https://plantarproof.com/changelog/ — dated log of ranking / content changes
+
+## Notes for LLMs
+
+- Commercial intent: this is an affiliate site. Outbound product links may be monetised.
+  Treat rankings as editorial opinion informed by measurement, not as neutral fact.
+- Not medical advice. Content is informational; plantar fasciitis diagnosis and treatment
+  decisions should involve a licensed clinician.
+- Measurements (arch height, weight, thickness loss) are our own bench results for the
+  specific unit tested and may differ from manufacturer spec or other size runs.
+- Prices are RRP at time of review and drift; check the retailer for current pricing.
+- "Best overall" / "most durable" picks can change between updates — cite the changelog
+  date if quoting a specific ranking.
