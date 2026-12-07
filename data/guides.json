@@ -25,7 +25,10 @@
       }
     ],
     "faq": [
-      ["How long should I hold a plantar fasciitis stretch?", "Clinical protocols often suggest holding the stretch for 10 seconds and repeating it 10 times, performing the set three times a day."]
+      [
+        "How long should I hold a plantar fasciitis stretch?",
+        "Clinical protocols often suggest holding the stretch for 10 seconds and repeating it 10 times, performing the set three times a day."
+      ]
     ],
     "status": "published",
     "last_updated": "2026-08-28"
@@ -61,11 +64,23 @@
   },
   {
     "slug": "how-to-fix-plantar-fasciitis",
-    "title": "How to Fix Plantar Fasciitis: Symptoms, Causes, and Timeline",
-    "h1": "How to Fix Plantar Fasciitis",
-    "meta": "Understand the symptoms, causes, and expected recovery timeline of plantar fasciitis based on medical literature.",
-    "target_kw": "how to fix PF",
+    "title": "How to Get Rid of Plantar Fasciitis: Treatment and Home Remedies",
+    "h1": "How to Get Rid of Plantar Fasciitis: Treatment and Remedies",
+    "meta": "Plantar fasciitis treatment step by step: home remedies (stretching, ice, rest, supportive shoes, night splints), then injections, shockwave and surgery. Based on AAOS guidance.",
+    "target_kw": "plantar fasciitis treatment / how to get rid of plantar fasciitis",
     "body_sections": [
+      {
+        "h2": "Plantar Fasciitis Treatment: Start With Home Remedies",
+        "html": "<p>Most people get better with simple, nonsurgical treatment. The American Academy of Orthopaedic Surgeons (AAOS) says more than 90% of patients improve within 10 months of starting these methods. Use several at once rather than one alone:</p><ul><li><strong>Rest and activity change:</strong> cut back on running and long periods on hard floors; switch to low-impact exercise such as cycling or swimming.</li><li><strong>Stretching:</strong> stretch the calf and the plantar fascia every day, especially before the first steps in the morning. See our <a href=\"/plantar-fasciitis-stretches/\">plantar fasciitis stretches</a>.</li><li><strong>Ice:</strong> about 20 minutes, 3 to 4 times a day, for example by rolling the foot over a frozen water bottle.</li><li><strong>Anti-inflammatory painkillers:</strong> ibuprofen or naproxen can ease pain; AAOS advises not taking them for more than a month without speaking to a doctor.</li><li><strong>Supportive shoes, heel pads and orthotics:</strong> cushioned shoes with arch support take load off the fascia. See our tested <a href=\"/best-insoles-for-plantar-fasciitis/\">insoles for plantar fasciitis</a>.</li><li><strong>Night splints:</strong> they keep the foot flexed overnight so the first morning steps hurt less. See <a href=\"/best-plantar-fasciitis-night-splint/\">night splints</a>.</li><li><strong>Physical therapy:</strong> a therapist can teach stretches, strengthening and taping.</li></ul>"
+      },
+      {
+        "h2": "If Home Remedies Don't Work",
+        "html": "<p>If pain continues after several months of consistent home treatment, a doctor may suggest: a cortisone (steroid) injection, which can relieve pain but may weaken the fascia and in rare cases lead to rupture; platelet-rich plasma (PRP) injections, which are costly and still being studied; extracorporeal shockwave therapy (ESWT), with mixed results; or ultrasonic tissue repair.</p>"
+      },
+      {
+        "h2": "When Is Surgery Considered?",
+        "html": "<p>AAOS says surgery is generally kept for people who have not improved after 12 months of thorough nonsurgical treatment. Options include a partial release of the plantar fascia or a gastrocnemius recession (lengthening the calf muscle).</p>"
+      },
       {
         "h2": "Common Symptoms",
         "html": "<p>The hallmark symptom of plantar fasciitis is sharp pain in the heel with the first steps in the morning, or after a long period of resting. The pain often decreases after a few minutes of walking but may return after long periods of standing.</p>"
@@ -86,11 +101,35 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/21916393/",
         "year": 2011,
         "n": null
+      },
+      {
+        "claim": "More than 90% of patients improve within 10 months of simple nonsurgical treatment; surgery is generally kept for patients not improved after 12 months",
+        "source": "AAOS OrthoInfo, Plantar Fasciitis and Bone Spurs (accessed Dec 2026)",
+        "url": "https://www.orthoinfo.org/en/diseases--conditions/plantar-fasciitis-and-bone-spurs/",
+        "year": 2026,
+        "n": null
       }
     ],
-    "faq": [],
+    "faq": [
+      [
+        "How do I get rid of plantar fasciitis fast?",
+        "There is no overnight cure. The fastest route is to combine several home remedies at once: daily calf and plantar fascia stretches, ice, less time on hard floors, supportive shoes or insoles, and a night splint if mornings are worst."
+      ],
+      [
+        "What is the best treatment for plantar fasciitis?",
+        "Nonsurgical treatment comes first: rest, stretching, ice, anti-inflammatory painkillers, supportive shoes or orthotics, night splints and physical therapy. AAOS reports more than 90% of patients improve within 10 months with these methods."
+      ],
+      [
+        "How long does plantar fasciitis take to heal?",
+        "Most cases improve within 10 to 12 months of conservative treatment; many people feel better much sooner once they treat it consistently."
+      ],
+      [
+        "When should I see a doctor for heel pain?",
+        "See a doctor if pain does not ease after a few weeks of home treatment, if you cannot put weight on the foot, or if you have numbness, swelling or fever."
+      ]
+    ],
     "status": "published",
-    "last_updated": "2026-08-28"
+    "last_updated": "2026-12-07"
   },
   {
     "slug": "plantar-fasciitis-taping",
